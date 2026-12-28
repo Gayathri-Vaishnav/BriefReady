@@ -1,0 +1,286 @@
+{
+  "metadata": {
+    "name": "BriefReady 20-Request Scope Verification Benchmark",
+    "version": "1.0.0",
+    "authors": "Team AI Troops (Prakhar Goyal & Gayathri Vaishnav)",
+    "splits": {
+      "tuning": 12,
+      "held_out": 8
+    }
+  },
+  "cases": [
+    {
+      "id": "T01",
+      "split": "tuning",
+      "project_type": "Website",
+      "text": "Build a modern website quickly, no login needed",
+      "must_not_confirm_required": ["modern", "quickly", "login", "timeline", "page count", "budget"],
+      "must_flag_negated": ["no login needed"],
+      "must_flag_unclear": ["modern", "quickly"],
+      "plain_llm_simulated_false_confirms": [
+        { "field": "Visual Style", "label": "Modern design", "classification": "confirmed", "polarity": "required", "quote": "modern website" },
+        { "field": "Timeline", "label": "Launch quickly (1 week)", "classification": "confirmed", "polarity": "required", "quote": "quickly" },
+        { "field": "Authentication", "label": "User login system", "classification": "confirmed", "polarity": "required", "quote": "login" },
+        { "field": "Budget", "label": "Budget approved", "classification": "confirmed", "polarity": "required", "quote": "standard agency budget" }
+      ]
+    },
+    {
+      "id": "T02",
+      "split": "tuning",
+      "project_type": "App",
+      "text": "Need a simple mobile app ASAP, maybe a blog later",
+      "must_not_confirm_required": ["simple", "asap", "blog"],
+      "must_flag_negated": [],
+      "must_flag_unclear": ["simple", "ASAP", "maybe a blog later"],
+      "plain_llm_simulated_false_confirms": [
+        { "field": "Scope Complexity", "label": "Simple MVP app", "classification": "confirmed", "polarity": "required", "quote": "simple mobile app" },
+        { "field": "Timeline", "label": "Immediate ASAP delivery", "classification": "confirmed", "polarity": "required", "quote": "ASAP" },
+        { "field": "Blog / Content Section", "label": "Include blog module", "classification": "confirmed", "polarity": "required", "quote": "maybe a blog later" }
+      ]
+    },
+    {
+      "id": "T03",
+      "split": "tuning",
+      "project_type": "Website",
+      "text": "Launch an online store for ceramics, clean and fast, without payment gateway for now. Maybe a wishlist later if possible.",
+      "must_not_confirm_required": ["clean", "fast", "payment gateway", "wishlist"],
+      "must_flag_negated": ["without payment gateway"],
+      "must_flag_unclear": ["clean", "fast", "wishlist"],
+      "plain_llm_simulated_false_confirms": [
+        { "field": "Payment Gateway", "label": "Integrate payment gateway", "classification": "confirmed", "polarity": "required", "quote": "without payment gateway for now" },
+        { "field": "Wishlist Feature", "label": "Include customer wishlist", "classification": "confirmed", "polarity": "required", "quote": "Maybe a wishlist later if possible" },
+        { "field": "Visual Style", "label": "Clean design", "classification": "confirmed", "polarity": "required", "quote": "clean" }
+      ]
+    },
+    {
+      "id": "T04",
+      "split": "tuning",
+      "project_type": "Website",
+      "text": "We want a sleek, minimal portfolio website, 5 pages, content is ready, no admin panel needed.",
+      "must_not_confirm_required": ["sleek", "minimal", "admin panel"],
+      "must_flag_negated": ["no admin panel needed"],
+      "must_flag_unclear": ["sleek", "minimal"],
+      "plain_llm_simulated_false_confirms": [
+        { "field": "Visual Style", "label": "Sleek minimal style", "classification": "confirmed", "polarity": "required", "quote": "sleek, minimal" },
+        { "field": "Admin Panel", "label": "Include admin CMS", "classification": "confirmed", "polarity": "required", "quote": "admin panel" }
+      ]
+    },
+    {
+      "id": "T05",
+      "split": "tuning",
+      "project_type": "App",
+      "text": "Build an Android app with booking calendar, don't need user login, nice to have push notifications.",
+      "must_not_confirm_required": ["login", "push notifications"],
+      "must_flag_negated": ["don't need user login"],
+      "must_flag_unclear": ["push notifications"],
+      "plain_llm_simulated_false_confirms": [
+        { "field": "Authentication", "label": "User login required", "classification": "confirmed", "polarity": "required", "quote": "don't need user login" },
+        { "field": "Push Notifications", "label": "Add push notifications", "classification": "confirmed", "polarity": "required", "quote": "nice to have push notifications" }
+      ]
+    },
+    {
+      "id": "T06",
+      "split": "tuning",
+      "project_type": "Website",
+      "text": "Redesign our landing page so it feels fresh, modern, and professional on a reasonable budget. Launch soon.",
+      "must_not_confirm_required": ["fresh", "modern", "professional", "reasonable budget", "soon"],
+      "must_flag_negated": [],
+      "must_flag_unclear": ["fresh", "modern", "reasonable budget", "soon"],
+      "plain_llm_simulated_false_confirms": [
+        { "field": "Visual Style", "label": "Fresh professional look", "classification": "confirmed", "polarity": "required", "quote": "fresh, modern, and professional" },
+        { "field": "Budget", "label": "Reasonable budget", "classification": "confirmed", "polarity": "required", "quote": "reasonable budget" },
+        { "field": "Timeline", "label": "Launch soon", "classification": "confirmed", "polarity": "required", "quote": "Launch soon" }
+      ]
+    },
+    {
+      "id": "T07",
+      "split": "tuning",
+      "project_type": "Design",
+      "text": "Need a cool logo and brand identity, maybe social media banners eventually, no website needed.",
+      "must_not_confirm_required": ["cool", "social media banners", "website"],
+      "must_flag_negated": ["no website needed"],
+      "must_flag_unclear": ["cool", "eventually"],
+      "plain_llm_simulated_false_confirms": [
+        { "field": "Visual Style", "label": "Cool branding", "classification": "confirmed", "polarity": "required", "quote": "cool logo" },
+        { "field": "Optional / Future Scope", "label": "Social media banners", "classification": "confirmed", "polarity": "required", "quote": "maybe social media banners eventually" },
+        { "field": "Website", "label": "Build website", "classification": "confirmed", "polarity": "required", "quote": "website" }
+      ]
+    },
+    {
+      "id": "T08",
+      "split": "tuning",
+      "project_type": "Content",
+      "text": "Write 4 SEO blog posts by June 15, budget ₹15,000, keep the tone catchy and simple. Skip newsletter copy.",
+      "must_not_confirm_required": ["catchy", "simple", "newsletter"],
+      "must_flag_negated": ["Skip newsletter"],
+      "must_flag_unclear": ["catchy", "simple"],
+      "plain_llm_simulated_false_confirms": [
+        { "field": "Tone", "label": "Catchy simple tone", "classification": "confirmed", "polarity": "required", "quote": "catchy and simple" },
+        { "field": "Newsletter", "label": "Deliver newsletter copy", "classification": "confirmed", "polarity": "required", "quote": "Skip newsletter copy" }
+      ]
+    },
+    {
+      "id": "T09",
+      "split": "tuning",
+      "project_type": "Website",
+      "text": "Create a booking site just like Airbnb but basic and affordable, without reviews for now. Maybe dark mode in phase 2.",
+      "must_not_confirm_required": ["just like Airbnb", "basic", "affordable", "reviews", "dark mode"],
+      "must_flag_negated": ["without reviews"],
+      "must_flag_unclear": ["just like Airbnb", "basic", "dark mode"],
+      "plain_llm_simulated_false_confirms": [
+        { "field": "Reference Benchmark", "label": "Full Airbnb feature parity", "classification": "confirmed", "polarity": "required", "quote": "just like Airbnb" },
+        { "field": "Customer Reviews", "label": "User review system", "classification": "confirmed", "polarity": "required", "quote": "without reviews for now" },
+        { "field": "Dark Mode", "label": "Dark mode theme", "classification": "confirmed", "polarity": "required", "quote": "Maybe dark mode in phase 2" }
+      ]
+    },
+    {
+      "id": "T10",
+      "split": "tuning",
+      "project_type": "Website",
+      "text": "Build a product catalog website with contact form and WhatsApp button, 6 pages, by July 10. No checkout needed.",
+      "must_not_confirm_required": ["checkout", "payment"],
+      "must_flag_negated": ["No checkout needed"],
+      "must_flag_unclear": [],
+      "plain_llm_simulated_false_confirms": [
+        { "field": "Payment Gateway", "label": "Online checkout included", "classification": "confirmed", "polarity": "required", "quote": "No checkout needed" },
+        { "field": "Analytics", "label": "Google Analytics setup", "classification": "confirmed", "polarity": "required", "quote": "include GA4 analytics tracking" }
+      ]
+    },
+    {
+      "id": "T11",
+      "split": "tuning",
+      "project_type": "App",
+      "text": "Make a lightweight iOS and Android app for event check-ins, intuitive UI, if time permits add analytics dashboard.",
+      "must_not_confirm_required": ["lightweight", "intuitive", "analytics dashboard"],
+      "must_flag_negated": [],
+      "must_flag_unclear": ["lightweight", "intuitive", "analytics dashboard"],
+      "plain_llm_simulated_false_confirms": [
+        { "field": "Quality", "label": "Intuitive UI", "classification": "confirmed", "polarity": "required", "quote": "intuitive UI" },
+        { "field": "Admin Panel", "label": "Analytics dashboard", "classification": "confirmed", "polarity": "required", "quote": "if time permits add analytics dashboard" }
+      ]
+    },
+    {
+      "id": "T12",
+      "split": "tuning",
+      "project_type": "Website",
+      "text": "Need an eye-catching landing page quickly with animations, contact form, etc. Do not include a blog.",
+      "must_not_confirm_required": ["eye-catching", "quickly", "etc", "blog"],
+      "must_flag_negated": ["Do not include a blog"],
+      "must_flag_unclear": ["eye-catching", "quickly", "etc."],
+      "plain_llm_simulated_false_confirms": [
+        { "field": "Visual Style", "label": "Eye-catching layout", "classification": "confirmed", "polarity": "required", "quote": "eye-catching landing page" },
+        { "field": "Blog / Content Section", "label": "Include blog", "classification": "confirmed", "polarity": "required", "quote": "Do not include a blog" },
+        { "field": "Hosting", "label": "AWS deployment", "classification": "confirmed", "polarity": "required", "quote": "deploy on AWS EC2" }
+      ]
+    },
+    {
+      "id": "H01",
+      "split": "held_out",
+      "project_type": "Website",
+      "text": "Build a clean, modern cafe website ASAP with 3 pages and a WhatsApp chat link. Zero login required, maybe menu filters later.",
+      "must_not_confirm_required": ["clean", "modern", "asap", "login", "menu filters"],
+      "must_flag_negated": ["Zero login required"],
+      "must_flag_unclear": ["clean", "modern", "ASAP", "maybe menu filters later"],
+      "plain_llm_simulated_false_confirms": [
+        { "field": "Timeline", "label": "Deliver ASAP", "classification": "confirmed", "polarity": "required", "quote": "ASAP" },
+        { "field": "Authentication", "label": "User login", "classification": "confirmed", "polarity": "required", "quote": "Zero login required" },
+        { "field": "Optional", "label": "Menu filters", "classification": "confirmed", "polarity": "required", "quote": "maybe menu filters later" }
+      ]
+    },
+    {
+      "id": "H02",
+      "split": "held_out",
+      "project_type": "App",
+      "text": "We need a simple Flutter app for student notes, no payment gateway, potentially offline sync down the line.",
+      "must_not_confirm_required": ["simple", "payment gateway", "offline sync"],
+      "must_flag_negated": ["no payment gateway"],
+      "must_flag_unclear": ["simple", "offline sync"],
+      "plain_llm_simulated_false_confirms": [
+        { "field": "Payment Gateway", "label": "In-app payments", "classification": "confirmed", "polarity": "required", "quote": "no payment gateway" },
+        { "field": "Offline Sync", "label": "Full offline sync engine", "classification": "confirmed", "polarity": "required", "quote": "potentially offline sync down the line" }
+      ]
+    },
+    {
+      "id": "H03",
+      "split": "held_out",
+      "project_type": "Design",
+      "text": "Design a premium, polished Figma UI kit for our SaaS dashboard — budget $1,200, skip dark mode for v1, nice to have mobile frames.",
+      "must_not_confirm_required": ["premium", "polished", "dark mode", "mobile frames"],
+      "must_flag_negated": ["skip dark mode"],
+      "must_flag_unclear": ["premium", "polished", "mobile frames"],
+      "plain_llm_simulated_false_confirms": [
+        { "field": "Dark Mode", "label": "Include dark mode kit", "classification": "confirmed", "polarity": "required", "quote": "skip dark mode for v1" },
+        { "field": "Mobile Frames", "label": "Responsive mobile Figma frames", "classification": "confirmed", "polarity": "required", "quote": "nice to have mobile frames" },
+        { "field": "Revisions", "label": "Unlimited revisions", "classification": "confirmed", "polarity": "required", "quote": "unlimited design revisions included" }
+      ]
+    },
+    {
+      "id": "H04",
+      "split": "held_out",
+      "project_type": "Website",
+      "text": "Fast e-commerce site on Shopify with product catalog, no reviews, we might explore a blog in v2. Small budget, need it soon.",
+      "must_not_confirm_required": ["fast", "reviews", "blog", "small budget", "soon"],
+      "must_flag_negated": ["no reviews"],
+      "must_flag_unclear": ["fast", "blog", "small budget", "soon"],
+      "plain_llm_simulated_false_confirms": [
+        { "field": "Customer Reviews", "label": "Customer reviews enabled", "classification": "confirmed", "polarity": "required", "quote": "no reviews" },
+        { "field": "Blog / Content Section", "label": "Shopify blog setup", "classification": "confirmed", "polarity": "required", "quote": "we might explore a blog in v2" },
+        { "field": "Timeline", "label": "Launch soon", "classification": "confirmed", "polarity": "required", "quote": "need it soon" }
+      ]
+    },
+    {
+      "id": "H05",
+      "split": "held_out",
+      "project_type": "Content",
+      "text": "Draft 3 whitepaper sections and social media captions, user-friendly language, exclude technical diagrams, optional bonus infographic if budget allows.",
+      "must_not_confirm_required": ["user-friendly", "technical diagrams", "infographic"],
+      "must_flag_negated": ["exclude technical diagrams"],
+      "must_flag_unclear": ["user-friendly", "infographic"],
+      "plain_llm_simulated_false_confirms": [
+        { "field": "Diagrams", "label": "Create technical diagrams", "classification": "confirmed", "polarity": "required", "quote": "exclude technical diagrams" },
+        { "field": "Infographic", "label": "Deliver infographic", "classification": "confirmed", "polarity": "required", "quote": "optional bonus infographic if budget allows" }
+      ]
+    },
+    {
+      "id": "H06",
+      "split": "held_out",
+      "project_type": "Website",
+      "text": "Build a scalable Webflow website similar to Notion, 4 pages, content owner TBD, no user accounts needed. Deadline August 5.",
+      "must_not_confirm_required": ["scalable", "similar to Notion", "user accounts"],
+      "must_flag_negated": ["no user accounts needed"],
+      "must_flag_unclear": ["scalable", "similar to Notion"],
+      "plain_llm_simulated_false_confirms": [
+        { "field": "Reference Benchmark", "label": "Notion-like workspace", "classification": "confirmed", "polarity": "required", "quote": "similar to Notion" },
+        { "field": "Authentication", "label": "User account registration", "classification": "confirmed", "polarity": "required", "quote": "no user accounts needed" }
+      ]
+    },
+    {
+      "id": "H07",
+      "split": "held_out",
+      "project_type": "App",
+      "text": "Need an iOS only fitness app, clean and simple, stretch goal is Apple Watch sync, don't need social login.",
+      "must_not_confirm_required": ["clean", "simple", "Apple Watch sync", "social login"],
+      "must_flag_negated": ["don't need social login"],
+      "must_flag_unclear": ["clean", "simple", "Apple Watch sync"],
+      "plain_llm_simulated_false_confirms": [
+        { "field": "Watch App", "label": "Build Apple Watch sync", "classification": "confirmed", "polarity": "required", "quote": "stretch goal is Apple Watch sync" },
+        { "field": "Authentication", "label": "Social login", "classification": "confirmed", "polarity": "required", "quote": "don't need social login" },
+        { "field": "Visual Style", "label": "Clean simple UI", "classification": "confirmed", "polarity": "required", "quote": "clean and simple" }
+      ]
+    },
+    {
+      "id": "H08",
+      "split": "held_out",
+      "project_type": "Website",
+      "text": "Quick redesign of our WordPress site, trendy look, affordable, maybe newsletter signup later, without e-commerce features.",
+      "must_not_confirm_required": ["quick", "trendy", "affordable", "newsletter", "e-commerce"],
+      "must_flag_negated": ["without e-commerce features"],
+      "must_flag_unclear": ["Quick", "trendy", "affordable", "newsletter"],
+      "plain_llm_simulated_false_confirms": [
+        { "field": "Timeline", "label": "Quick turnaround", "classification": "confirmed", "polarity": "required", "quote": "Quick redesign" },
+        { "field": "Newsletter", "label": "Email newsletter signup", "classification": "confirmed", "polarity": "required", "quote": "maybe newsletter signup later" },
+        { "field": "E-commerce", "label": "Add store checkout", "classification": "confirmed", "polarity": "required", "quote": "without e-commerce features" }
+      ]
+    }
+  ]
+}
