@@ -65,57 +65,7 @@ flowchart LR
     style F fill:#1e293b,stroke:#22c55e,color:#fff
     style G fill:#14532d,stroke:#22c55e,color:#fff
     style H fill:#1e293b,stroke:#f59e0b,color:#fff
----
 
-## Completed Features
-
-1. **Zero-Login Dual-Pane Workflow (<60s):** Paste any vague client message or click one of 3 sample requests (`Modern Website`, `Simple Mobile App`, `Messy E-Commerce`).
-2. **Locked Source View with Interactive Highlight Sync:** Clicking any item on the right highlights and scrolls to its exact supporting quote in the left pane (green for Confirmed, amber for Unclear, dashed crimson for exclusions); clicking a highlight on the left selects the card on the right.
-3. **Three-Way Classification + Full Inline Editing:** Every extracted item (`Confirmed`, `Unclear`, `Missing`), executive summary, and checklist row is editable in place.
-4. **Deterministic Evidence Gate (`backend/verifier.py`):**
-   - Verifies every cited quote exists verbatim (case-insensitive substring match) in the source text. Non-existent quotes are automatically downgraded from `Confirmed` to `Missing / Needs Verification`.
-   - Rule-based **negation checks** (`"no login needed"`, `"without payment gateway"`, `"skip dark mode"`) mark exclusions explicitly instead of treating them as required scope.
-   - Rule-based **tentative checks** (`"maybe"`, `"later"`, `"if possible"`, `"nice to have"`, `"phase 2"`) prevent optional ideas from ever becoming `Confirmed` required scope.
-   - Vague-term guard prevents subjective adjectives (`"modern"`, `"simple"`, `"quickly"`, `"ASAP"`, `"clean"`) from passing as Confirmed specs.
-5. **"Which did you mean?" Choice-Based Clarification:** Generates 2–3 plausible A/B/C interpretations for vague/missing phrases. Displays the top 4 prioritised questions by default and collapses the rest inside a **"More questions"** accordion.
-6. **Client Reply Loop & Contradiction Review (`backend/reply_parser.py`):** Parses replies such as `"1B, 2A, actually we do need user login"`, saves **full structured evidence** (`Original Question + Chosen Option Text + Client's Reply` — never just a bare letter `"B"`), and flags scope contradictions side-by-side.
-7. **Deliverables Checklist & One-Click Copy:** Auto-generated strictly from confirmed items (with `Website`, `App`, `Design`, `Content` templates), keeping unresolved items strictly labeled `To be confirmed`. Separate **Copy Draft Brief** and **Copy Prioritised Questions** buttons with toast confirmation.
-8. **Privacy & Prompt-Injection Hygiene:** Stateless backend (no database), XML `<client_request>` delimiter isolation inside the LLM prompt, and visible privacy notice in the input helper and footer.
-9. **20-Request Benchmark Harness (`/benchmark`):** 12 `tuning` + 8 `held_out` hand-labeled requests comparing BriefReady against a Plain LLM baseline on False-Confirmed counts.
-
----
-
-## Changes from Round 1 Plan
-
-- **Added rock-solid deterministic fallback extractor:** Ensures judging demos never break if `LLM_API_KEY` is missing, expired, or rate-limited.
-- **Upgraded highlight sync to bidirectional:** Clicking a quote in the Locked Source View now also scrolls/focuses the matching brief item card on the right.
-- **Expanded contradiction review controls:** Added one-click resolution buttons (`Accept Reply Change`, `Keep Original Scope`, `Mark To be confirmed`) right inside the conflict card.
-- **Separated benchmark splits cleanly:** Added explicit `tuning` (12) and `held_out` (8) splits in `benchmark/test_cases.json` plus a dual comparison showing both *Baseline + Evidence Gate* and *BriefReady Full Pipeline*.
-
----
-
-## API Endpoints
-
-| Method | Endpoint | Purpose |
-| :--- | :--- | :--- |
-| `GET` | `/health` | Health check, LLM key configuration status, stateless notice |
-| `POST` | `/api/analyze` | Extract draft brief + run Deterministic Evidence Gate |
-| `POST` | `/api/apply-reply` | Parse client reply (e.g., `1B, 2A, actually...`), record full evidence, flag contradictions |
-| `POST` | `/api/checklist` | Regenerate deliverables checklist for `Website` / `App` / `Design` / `Content` |
-
----
-
-## Local Setup (Windows PowerShell)
-
-### 1. Backend (FastAPI)
-
-```powershell
-cd backend
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-Copy-Item .env.example .env   # Optional: add LLM_API_KEY (OpenAI or Gemini)
-uvicorn main:app --reload --port 8000
 ```
 
 API docs available at `http://127.0.0.1:8000/docs`.
