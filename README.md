@@ -12,7 +12,7 @@
 | Name | Roll Number | Role | Contact |
 | :--- | :--- | :--- | :--- |
 | **Gayathri Vaishnav** | CB.SC.U4AIE24337 | Team Lead, Backend & Evidence Checks | gayathripv031@gmail.com |
-| **Prakhar Goyal** | CB.SC.U4AIE24366 | AI Extraction & Benchmark Lead | — |
+| **Prakhar Goyal** | CB.SC.U4AIE24366 | AI Extraction & Benchmark Lead | prakharg2412@gmail.com |
 | **Both** | — | Frontend, UX & Interviews Lead | — |
 
 ---
