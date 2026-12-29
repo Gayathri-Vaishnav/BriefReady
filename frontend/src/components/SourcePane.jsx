@@ -8,7 +8,7 @@ import {
   Loader2,
   Eye,
   Code2,
-  ArrowUpRight,
+  RotateCcw,
 } from 'lucide-react';
 import { PROJECT_TYPES, SAMPLE_REQUESTS } from '../data/samples.js';
 
@@ -74,6 +74,7 @@ export default function SourcePane({
   onToggleLock,
   onAnalyze,
   onPickSample,
+  onClear,
   isAnalyzing,
   activeItemId,
   onSelectItem,
@@ -103,97 +104,99 @@ export default function SourcePane({
   const missingPct = brief ? Math.max(0, 100 - confirmedPct - unclearPct) : 0;
 
   return (
-    <section className="flex flex-col gap-4 lg:sticky lg:top-6 lg:self-start">
-      <div className="card-accent-top rounded-xl border border-editorial-border bg-white shadow-card overflow-hidden">
+    <section
+      id="analyzer"
+      className={`flex flex-col gap-4 ${brief ? 'lg:sticky lg:top-6 lg:self-start' : ''}`}
+    >
+      <div className="rounded-2xl border border-surface-border bg-white shadow-card overflow-hidden">
         {/* Pane Header */}
-        <div className="flex items-center justify-between gap-2 border-b border-editorial-border bg-white px-5 py-3.5 pt-4">
+        <div className="flex flex-wrap items-center justify-between gap-3 px-6 py-4 border-b border-surface-border">
           <div className="flex items-center gap-2.5">
-            <span
-              className={`inline-flex h-7 w-7 items-center justify-center rounded-lg ${
-                isLocked
-                  ? 'bg-crimson-light text-crimson border border-crimson-border'
-                  : 'bg-obsidian text-white'
-              }`}
-            >
-              {isLocked ? (
-                <Lock className="h-3.5 w-3.5" />
-              ) : (
-                <FileText className="h-3.5 w-3.5" />
-              )}
-            </span>
+            {isLocked ? (
+              <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-brand-soft text-brand border border-brand-border">
+                <Lock className="h-4 w-4" />
+              </span>
+            ) : (
+              <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-brand-soft text-brand border border-brand-border">
+                <FileText className="h-4 w-4" />
+              </span>
+            )}
             <div>
-              <h2 className="text-xs font-extrabold uppercase tracking-[0.12em] text-obsidian">
-                Original Request
+              <h2 className="text-lg font-bold tracking-tight text-navy-dark leading-tight">
+                {isLocked ? 'Original Request (Locked Source)' : 'Client request analyzer'}
               </h2>
-              <p className="text-[11px] text-stone-500">
-                {isLocked ? 'Locked verbatim source view' : 'Step 1 · Paste raw client message'}
+              <p className="text-xs text-slate-500">
+                {isLocked
+                  ? 'Click any highlighted quote to jump to its brief item.'
+                  : 'Paste the raw message from your client. BriefReady preserves your original wording as evidence.'}
               </p>
             </div>
           </div>
 
-          {brief && (
-            <div className="flex items-center gap-1.5">
-              {isLocked && (
-                <button
-                  type="button"
-                  onClick={() => setShowRaw((prev) => !prev)}
-                  className="inline-flex items-center gap-1 rounded-md border border-editorial-border bg-editorial-bg px-2.5 py-1.5 text-[11px] font-semibold text-stone-700 hover:border-obsidian hover:text-obsidian transition"
-                  title="Toggle raw vs highlighted source text"
-                >
-                  {showRaw ? <Eye className="h-3.5 w-3.5" /> : <Code2 className="h-3.5 w-3.5" />}
-                  {showRaw ? 'Highlights' : 'Raw'}
-                </button>
-              )}
+          {!isLocked ? (
+            <div className="flex items-center gap-3">
+              <button
+                type="button"
+                onClick={() => onPickSample(SAMPLE_REQUESTS[0])}
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-navy-dark hover:text-brand transition"
+              >
+                <FileText className="h-4 w-4 text-slate-500" />
+                Use sample request
+              </button>
+              <button
+                type="button"
+                onClick={onClear}
+                disabled={!draftText}
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-400 hover:text-slate-700 disabled:opacity-40 transition"
+              >
+                <RotateCcw className="h-3.5 w-3.5" />
+                Clear
+              </button>
+            </div>
+          ) : (
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setShowRaw((prev) => !prev)}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-surface-border bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:border-brand hover:text-brand transition"
+              >
+                {showRaw ? <Eye className="h-3.5 w-3.5" /> : <Code2 className="h-3.5 w-3.5" />}
+                {showRaw ? 'Highlights' : 'Raw'}
+              </button>
               <button
                 type="button"
                 onClick={onToggleLock}
-                className="inline-flex items-center gap-1 rounded-md border border-editorial-border bg-white px-2.5 py-1.5 text-[11px] font-semibold text-obsidian hover:border-crimson hover:text-crimson transition"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-surface-border bg-white px-3 py-1.5 text-xs font-semibold text-navy-dark hover:border-brand hover:text-brand transition"
               >
                 <Pencil className="h-3.5 w-3.5" />
-                {isLocked ? 'Edit' : 'Lock'}
+                Edit
               </button>
             </div>
           )}
         </div>
 
-        {/* One-Click Example Cards */}
-        {!isLocked && (
-          <div className="border-b border-editorial-border bg-editorial-bg/70 px-5 py-3.5">
-            <div className="mb-2.5 flex items-center justify-between">
-              <p className="text-[10px] font-extrabold uppercase tracking-[0.14em] text-stone-500">
-                Try Example Request
-              </p>
-              <span className="text-[10px] font-medium text-crimson">
-                One-click instant analysis
-              </span>
-            </div>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
-              {SAMPLE_REQUESTS.map((sample) => (
-                <button
-                  key={sample.id}
-                  type="button"
-                  onClick={() => onPickSample(sample)}
-                  className="group flex flex-col justify-between rounded-lg border border-editorial-border bg-white p-2.5 text-left hover:border-crimson hover:shadow-sm transition"
-                >
-                  <div className="flex items-center justify-between gap-1">
-                    <span className="inline-flex items-center gap-1 text-[11px] font-bold text-obsidian group-hover:text-crimson transition">
-                      {sample.shortLabel}
-                    </span>
-                    <ArrowUpRight className="h-3 w-3 text-stone-300 group-hover:text-crimson transition" />
-                  </div>
-                  <span className="mt-1 inline-block w-fit rounded bg-editorial-muted px-1.5 py-0.5 text-[9.5px] font-semibold uppercase tracking-wide text-stone-600 group-hover:bg-crimson-light group-hover:text-crimson transition">
-                    {sample.tag}
-                  </span>
-                </button>
-              ))}
-            </div>
-          </div>
-        )}
-
         {/* Body */}
-        <div className="p-5">
+        <div className="p-6">
           {!isLocked ? (
-            <div className="flex flex-col gap-3.5">
+            <div className="flex flex-col gap-4">
+              {/* Quick Sample Pills */}
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="text-xs font-semibold text-slate-500">Examples:</span>
+                {SAMPLE_REQUESTS.map((sample) => (
+                  <button
+                    key={sample.id}
+                    type="button"
+                    onClick={() => onPickSample(sample)}
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-surface-border bg-surface-bg px-3 py-1.5 text-xs font-semibold text-navy-dark hover:border-brand-border hover:bg-brand-soft hover:text-brand transition"
+                  >
+                    <span>{sample.shortLabel}</span>
+                    <span className="rounded bg-white px-1.5 py-0.5 text-[10px] font-medium text-slate-500 border border-surface-border">
+                      {sample.tag}
+                    </span>
+                  </button>
+                ))}
+              </div>
+
               <label htmlFor="client-request-input" className="sr-only">
                 Paste raw client project request
               </label>
@@ -201,24 +204,24 @@ export default function SourcePane({
                 id="client-request-input"
                 value={draftText}
                 onChange={(e) => onDraftTextChange(e.target.value)}
-                rows={7}
+                rows={6}
                 placeholder='Paste a raw client email, chat message, or WhatsApp note here… e.g., "Build a modern website quickly, no login needed"'
-                className="w-full resize-y rounded-lg border border-editorial-border bg-editorial-bg/60 px-4 py-3.5 font-serif text-[16px] leading-relaxed text-obsidian placeholder:font-sans placeholder:text-sm placeholder:text-stone-400 focus:border-obsidian focus:bg-white focus:outline-none focus:ring-2 focus:ring-crimson/15 transition"
+                className="w-full resize-y rounded-xl border border-surface-border bg-white px-4 py-3.5 text-sm leading-relaxed text-navy-dark placeholder:text-slate-400 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/15 transition"
               />
 
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-2">
                   <label
                     htmlFor="project-type-pre"
-                    className="text-[11px] font-bold uppercase tracking-wider text-stone-500"
+                    className="text-xs font-semibold text-slate-500"
                   >
-                    Type
+                    Project Type:
                   </label>
                   <select
                     id="project-type-pre"
                     value={selectedProjectType}
                     onChange={(e) => onSelectProjectType(e.target.value)}
-                    className="rounded-lg border border-editorial-border bg-white px-3 py-2 text-xs font-semibold text-obsidian focus:border-obsidian focus:outline-none"
+                    className="rounded-lg border border-surface-border bg-white px-3 py-2 text-xs font-semibold text-navy-dark focus:border-brand focus:outline-none"
                   >
                     <option value="">Auto-detect</option>
                     {PROJECT_TYPES.map((t) => (
@@ -233,12 +236,12 @@ export default function SourcePane({
                   type="button"
                   onClick={onAnalyze}
                   disabled={isAnalyzing || draftText.trim().length < 3}
-                  className="inline-flex items-center gap-2 rounded-lg bg-crimson px-6 py-2.5 text-sm font-bold text-white shadow-crimson hover:bg-crimson-dark disabled:cursor-not-allowed disabled:opacity-45 disabled:shadow-none transition"
+                  className="inline-flex items-center gap-2 rounded-lg bg-brand px-6 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-brand-hover disabled:cursor-not-allowed disabled:opacity-45 transition"
                 >
                   {isAnalyzing ? (
                     <>
                       <Loader2 className="h-4 w-4 animate-spin" />
-                      Verifying Evidence…
+                      Analyzing…
                     </>
                   ) : (
                     'Analyze Request'
@@ -247,13 +250,13 @@ export default function SourcePane({
               </div>
 
               {error && (
-                <div className="flex items-start gap-2 rounded-lg border border-crimson-border bg-crimson-light px-3.5 py-2.5 text-xs font-medium text-rose-800">
-                  <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-crimson" />
+                <div className="flex items-start gap-2 rounded-lg border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs font-medium text-rose-800">
+                  <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-rose-600" />
                   <span>{error}</span>
                 </div>
               )}
 
-              <p className="rounded-lg border border-editorial-border bg-editorial-bg px-3.5 py-2.5 text-[11px] leading-relaxed text-stone-500">
+              <p className="rounded-lg border border-surface-border bg-surface-bg px-3.5 py-2.5 text-[11px] leading-relaxed text-slate-500">
                 Pasted text is sent to a third-party LLM provider for extraction. BriefReady
                 does not store it in a server database. Users should remove names, contact
                 details, and confidential information before pasting.
@@ -261,8 +264,8 @@ export default function SourcePane({
             </div>
           ) : (
             <div className="flex flex-col gap-3.5">
-              {/* Highlight Sync Document Sheet */}
-              <div className="min-h-[160px] max-h-[370px] overflow-y-auto thin-scroll rounded-lg border border-editorial-border bg-editorial-bg/70 p-5 font-serif text-[17px] leading-[1.9] text-obsidian whitespace-pre-wrap shadow-inner">
+              {/* Highlight Sync View */}
+              <div className="min-h-[150px] max-h-[380px] overflow-y-auto thin-scroll rounded-xl border border-surface-border bg-surface-muted/60 p-4 text-[15px] leading-[1.85] text-navy-dark whitespace-pre-wrap">
                 {showRaw
                   ? brief.source_text
                   : segments.map((seg, idx) => {
@@ -275,16 +278,16 @@ export default function SourcePane({
                       const isActive = seg.match.id === activeItemId;
 
                       let highlightClass = isConfirmed
-                        ? 'bg-emerald-100/90 text-emerald-950 border-b-2 border-emerald-600'
-                        : 'bg-amber-100/95 text-amber-950 border-b-2 border-amber-500';
+                        ? 'bg-emerald-100 text-emerald-950 border-b-2 border-emerald-500'
+                        : 'bg-amber-100 text-amber-950 border-b-2 border-amber-500';
 
                       if (isExcluded && isConfirmed) {
                         highlightClass =
-                          'bg-emerald-50 text-emerald-950 border-b-2 border-dashed border-crimson';
+                          'bg-emerald-50 text-emerald-950 border-b-2 border-dashed border-rose-500';
                       }
 
                       if (isActive) {
-                        highlightClass += ' ring-2 ring-crimson font-semibold highlight-active';
+                        highlightClass += ' ring-2 ring-brand font-semibold highlight-active';
                       }
 
                       return (
@@ -301,7 +304,7 @@ export default function SourcePane({
                             }
                           }}
                           title={`${seg.match.classification.toUpperCase()} — ${seg.match.field}: ${seg.match.label}`}
-                          className={`cursor-pointer rounded-sm px-1 py-0.5 transition hover:brightness-95 ${highlightClass}`}
+                          className={`cursor-pointer rounded px-1 py-0.5 transition ${highlightClass}`}
                         >
                           {seg.text}
                         </mark>
@@ -310,10 +313,10 @@ export default function SourcePane({
               </div>
 
               {/* Legend */}
-              <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-stone-600">
+              <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-600">
                 <div className="flex flex-wrap items-center gap-3">
                   <span className="inline-flex items-center gap-1.5 font-medium">
-                    <span className="h-2.5 w-2.5 rounded-sm bg-emerald-200 border border-emerald-600" />
+                    <span className="h-2.5 w-2.5 rounded-sm bg-emerald-200 border border-emerald-500" />
                     Confirmed
                   </span>
                   <span className="inline-flex items-center gap-1.5 font-medium">
@@ -321,11 +324,11 @@ export default function SourcePane({
                     Unclear / tentative
                   </span>
                   <span className="inline-flex items-center gap-1.5 font-medium">
-                    <span className="h-2.5 w-2.5 rounded-sm bg-emerald-50 border border-dashed border-crimson" />
+                    <span className="h-2.5 w-2.5 rounded-sm bg-emerald-50 border border-dashed border-rose-500" />
                     Exclusion
                   </span>
                 </div>
-                <span className="font-mono text-[10px] text-stone-400">
+                <span className="font-mono text-[10px] text-slate-400">
                   click quote to sync →
                 </span>
               </div>
@@ -334,93 +337,66 @@ export default function SourcePane({
         </div>
       </div>
 
-      {/* Deterministic Evidence Gate Panel */}
+      {/* Evidence Gate Summary Card */}
       {brief && (
-        <div className="rounded-xl border border-obsidian bg-obsidian p-5 text-white shadow-elevated">
-          <div className="mb-3.5 flex items-center justify-between gap-2">
-            <h3 className="flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-[0.14em] text-white">
-              <ShieldCheck className="h-4 w-4 text-emerald-400" />
-              Evidence Gate Telemetry
+        <div className="rounded-2xl border border-brand-border bg-white p-5 shadow-card">
+          <div className="mb-3 flex items-center justify-between gap-2">
+            <h3 className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-navy-dark">
+              <ShieldCheck className="h-4 w-4 text-emerald-600" />
+              Evidence Gate Summary
             </h3>
-            <span className="rounded-md border border-stone-700 bg-obsidian-soft px-2 py-0.5 font-mono text-[10px] font-medium text-stone-300">
+            <span className="rounded-full border border-brand-border bg-brand-soft px-2.5 py-0.5 font-mono text-[10px] font-semibold text-brand">
               {brief.engine_used}
             </span>
           </div>
 
-          {/* Clarity Distribution Bar */}
-          <div className="mb-3.5">
-            <div className="mb-1.5 flex items-center justify-between text-[10px] font-semibold uppercase tracking-wider text-stone-400">
+          <div className="mb-3">
+            <div className="mb-1.5 flex items-center justify-between text-[11px] font-semibold text-slate-500">
               <span>Scope Clarity Split</span>
-              <span className="font-mono text-stone-300">
-                {confirmedPct}% confirmed
-              </span>
+              <span className="font-mono text-navy-dark">{confirmedPct}% confirmed</span>
             </div>
-            <div className="flex h-2 w-full overflow-hidden rounded-full bg-obsidian-muted">
-              <div
-                style={{ width: `${confirmedPct}%` }}
-                className="bg-emerald-500 transition-all duration-500"
-              />
-              <div
-                style={{ width: `${unclearPct}%` }}
-                className="bg-amber-400 transition-all duration-500"
-              />
-              <div
-                style={{ width: `${missingPct}%` }}
-                className="bg-crimson transition-all duration-500"
-              />
+            <div className="flex h-2 w-full overflow-hidden rounded-full bg-surface-muted">
+              <div style={{ width: `${confirmedPct}%` }} className="bg-emerald-500 transition-all duration-500" />
+              <div style={{ width: `${unclearPct}%` }} className="bg-amber-400 transition-all duration-500" />
+              <div style={{ width: `${missingPct}%` }} className="bg-rose-400 transition-all duration-500" />
             </div>
           </div>
 
           <div className="grid grid-cols-3 gap-2.5">
-            <div className="rounded-lg border border-emerald-900/60 bg-emerald-950/40 px-3 py-2.5 text-center">
-              <div className="font-serif text-2xl font-semibold text-emerald-400 leading-none">
+            <div className="rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2.5 text-center">
+              <div className="text-2xl font-bold text-emerald-700 leading-none">
                 {brief.stats.confirmed_count}
               </div>
-              <div className="mt-1 text-[10px] font-semibold uppercase tracking-wider text-emerald-200/80">
-                Confirmed
-              </div>
+              <div className="mt-1 text-[11px] font-medium text-emerald-700">Confirmed</div>
             </div>
-            <div className="rounded-lg border border-amber-900/60 bg-amber-950/40 px-3 py-2.5 text-center">
-              <div className="font-serif text-2xl font-semibold text-amber-300 leading-none">
+            <div className="rounded-xl border border-amber-200 bg-amber-50 px-3 py-2.5 text-center">
+              <div className="text-2xl font-bold text-amber-700 leading-none">
                 {brief.stats.unclear_count}
               </div>
-              <div className="mt-1 text-[10px] font-semibold uppercase tracking-wider text-amber-200/80">
-                Unclear
-              </div>
+              <div className="mt-1 text-[11px] font-medium text-amber-700">Unclear</div>
             </div>
-            <div className="rounded-lg border border-rose-900/70 bg-rose-950/50 px-3 py-2.5 text-center">
-              <div className="font-serif text-2xl font-semibold text-rose-400 leading-none">
+            <div className="rounded-xl border border-rose-200 bg-rose-50 px-3 py-2.5 text-center">
+              <div className="text-2xl font-bold text-rose-700 leading-none">
                 {brief.stats.missing_count}
               </div>
-              <div className="mt-1 text-[10px] font-semibold uppercase tracking-wider text-rose-200/80">
-                Missing
-              </div>
+              <div className="mt-1 text-[11px] font-medium text-rose-700">Missing</div>
             </div>
           </div>
 
-          <div className="mt-3.5 grid grid-cols-3 gap-2 border-t border-stone-800 pt-3 text-center text-[11px] text-stone-400">
+          <div className="mt-3 grid grid-cols-3 gap-2 border-t border-surface-border pt-3 text-center text-[11px] text-slate-600">
             <div>
-              <span className="font-mono font-semibold text-white">
-                {brief.stats.downgraded_quotes}
-              </span>{' '}
-              downgraded
+              <span className="font-mono font-bold text-navy-dark">{brief.stats.downgraded_quotes}</span> downgraded
             </div>
             <div>
-              <span className="font-mono font-semibold text-white">
-                {brief.stats.tentative_flagged}
-              </span>{' '}
-              tentative
+              <span className="font-mono font-bold text-navy-dark">{brief.stats.tentative_flagged}</span> tentative
             </div>
             <div>
-              <span className="font-mono font-semibold text-white">
-                {brief.stats.negations_detected}
-              </span>{' '}
-              negations
+              <span className="font-mono font-bold text-navy-dark">{brief.stats.negations_detected}</span> negations
             </div>
           </div>
 
           {brief.fallback_reason && (
-            <p className="mt-3 rounded-md border border-stone-800 bg-obsidian-soft px-3 py-2 text-[11px] leading-snug text-stone-400">
+            <p className="mt-3 rounded-lg bg-surface-bg px-3 py-2 text-[11px] text-slate-500 border border-surface-border">
               {brief.fallback_reason}
             </p>
           )}

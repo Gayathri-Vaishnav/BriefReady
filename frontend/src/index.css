@@ -8,48 +8,24 @@
   }
 
   body {
-    background-color: #f6f5f2;
-    background-image: radial-gradient(#d7d2c9 0.75px, transparent 0.75px);
-    background-size: 22px 22px;
-    color: #0d1117;
+    background-color: #fafbfd;
+    color: #1e1b4b;
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
 
   ::selection {
-    background-color: #ffe4e6;
-    color: #0d1117;
+    background-color: #e0e7ff;
+    color: #1e1b4b;
   }
-}
-
-.card-accent-top {
-  position: relative;
-}
-
-.card-accent-top::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 3px;
-  background: linear-gradient(90deg, #e11d48 0%, #be123c 100%);
-  border-radius: 0.75rem 0.75rem 0 0;
-}
-
-.obsidian-grid {
-  background-color: #0d1117;
-  background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
-  background-size: 32px 32px;
 }
 
 @keyframes quotePulse {
   0%, 100% {
-    box-shadow: 0 0 0 0 rgba(225, 29, 72, 0.4);
+    box-shadow: 0 0 0 0 rgba(67, 56, 202, 0.35);
   }
   50% {
-    box-shadow: 0 0 0 6px rgba(225, 29, 72, 0.14);
+    box-shadow: 0 0 0 6px rgba(67, 56, 202, 0.12);
   }
 }
 
@@ -82,6 +58,6 @@
 }
 
 .thin-scroll::-webkit-scrollbar-thumb {
-  background-color: #cbc6bc;
+  background-color: #cbd5e1;
   border-radius: 9999px;
 }

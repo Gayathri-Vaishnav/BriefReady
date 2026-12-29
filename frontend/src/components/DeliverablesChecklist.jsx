@@ -41,22 +41,22 @@ export default function DeliverablesChecklist({
   return (
     <section
       id="checklist-section"
-      className="card-accent-top rounded-xl border border-editorial-border bg-white shadow-card overflow-hidden"
+      className="rounded-2xl border border-surface-border bg-white shadow-card overflow-hidden"
     >
-      <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-editorial-border bg-white px-5 py-3.5 pt-4">
+      <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-surface-border px-5 py-4">
         <div className="flex items-center gap-2.5">
-          <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-obsidian text-white">
+          <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-brand-soft text-brand border border-brand-border">
             <CheckSquare className="h-4 w-4" />
           </span>
           <div>
-            <h3 className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.12em] text-obsidian">
+            <h3 className="flex items-center gap-2 text-sm font-bold text-navy-dark">
               Deliverables Checklist
-              <span className="rounded-full border border-editorial-border bg-editorial-bg px-2 py-0.5 font-mono text-[10.5px] font-semibold text-stone-700">
+              <span className="rounded-full border border-surface-border bg-surface-bg px-2 py-0.5 font-mono text-[11px] font-semibold text-slate-600">
                 {doneCount}/{checklist.length}
               </span>
             </h3>
-            <p className="text-[11px] text-stone-500">
-              Grounded only in confirmed details; unresolved items stay strictly &ldquo;To be confirmed&rdquo;.
+            <p className="text-xs text-slate-500">
+              Generated strictly from confirmed details; unresolved items stay labeled &ldquo;To be confirmed&rdquo;.
             </p>
           </div>
         </div>
@@ -64,15 +64,15 @@ export default function DeliverablesChecklist({
         <div className="flex items-center gap-2">
           <label
             htmlFor="checklist-project-type"
-            className="text-[10.5px] font-bold uppercase tracking-wider text-stone-500"
+            className="text-xs font-semibold text-slate-500"
           >
-            Template
+            Template:
           </label>
           <select
             id="checklist-project-type"
             value={projectType}
             onChange={(e) => onChangeProjectType(e.target.value)}
-            className="rounded-lg border border-editorial-border bg-editorial-bg px-2.5 py-1.5 text-xs font-bold text-obsidian focus:border-obsidian focus:outline-none"
+            className="rounded-lg border border-surface-border bg-surface-bg px-2.5 py-1.5 text-xs font-semibold text-navy-dark focus:border-brand focus:outline-none"
           >
             {PROJECT_TYPES.map((t) => (
               <option key={t} value={t}>
@@ -83,11 +83,11 @@ export default function DeliverablesChecklist({
         </div>
       </div>
 
-      {/* Thin Progress Line */}
-      <div className="h-1 w-full bg-editorial-muted">
+      {/* Progress Line */}
+      <div className="h-1 w-full bg-surface-muted">
         <div
           style={{ width: `${pct}%` }}
-          className="h-full bg-emerald-600 transition-all duration-300"
+          className="h-full bg-brand transition-all duration-300"
         />
       </div>
 
@@ -98,13 +98,13 @@ export default function DeliverablesChecklist({
           return (
             <div
               key={item.id}
-              className="group flex items-start gap-3 rounded-lg border border-editorial-border bg-editorial-bg/40 px-3.5 py-2.5 hover:border-editorial-strong hover:bg-white transition"
+              className="group flex items-start gap-3 rounded-lg border border-surface-border bg-surface-bg/50 px-3.5 py-2.5 hover:border-brand-border hover:bg-white transition"
             >
               <input
                 type="checkbox"
                 checked={item.checked}
                 onChange={() => onToggleItem(item.id)}
-                className="mt-1 h-4 w-4 shrink-0 rounded border-stone-400 accent-crimson cursor-pointer"
+                className="mt-1 h-4 w-4 shrink-0 rounded border-slate-300 accent-brand cursor-pointer"
                 aria-label={item.title}
               />
 
@@ -119,13 +119,13 @@ export default function DeliverablesChecklist({
                         if (e.key === 'Enter') saveEdit(item.id);
                         if (e.key === 'Escape') setEditingId(null);
                       }}
-                      className="flex-1 rounded-md border border-obsidian bg-white px-2.5 py-1 text-xs text-obsidian focus:outline-none"
+                      className="flex-1 rounded-md border border-brand bg-white px-2.5 py-1 text-xs text-navy-dark focus:outline-none"
                       autoFocus
                     />
                     <button
                       type="button"
                       onClick={() => saveEdit(item.id)}
-                      className="rounded-md bg-obsidian p-1.5 text-white hover:bg-crimson"
+                      className="rounded-md bg-brand p-1.5 text-white hover:bg-brand-hover"
                       aria-label="Save checklist item"
                     >
                       <Check className="h-3.5 w-3.5" />
@@ -133,7 +133,7 @@ export default function DeliverablesChecklist({
                     <button
                       type="button"
                       onClick={() => setEditingId(null)}
-                      className="rounded-md border border-editorial-border p-1.5 text-stone-600"
+                      className="rounded-md border border-surface-border p-1.5 text-slate-600"
                       aria-label="Cancel editing"
                     >
                       <X className="h-3.5 w-3.5" />
@@ -144,19 +144,19 @@ export default function DeliverablesChecklist({
                     <span
                       onClick={() => startEdit(item)}
                       className={`text-sm font-medium cursor-text ${
-                        item.checked ? 'line-through text-stone-400' : 'text-obsidian'
+                        item.checked ? 'line-through text-slate-400' : 'text-navy-dark'
                       }`}
                       title="Click to edit inline"
                     >
                       {item.title}
                     </span>
                     <span
-                      className={`rounded-full border px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide ${
+                      className={`rounded-md border px-2 py-0.5 text-[10.5px] font-semibold ${
                         isConfirmed
-                          ? 'border-emerald-200 bg-emerald-50 text-emerald-800'
+                          ? 'border-emerald-200 bg-emerald-50 text-emerald-700'
                           : isExcluded
-                            ? 'border-crimson-border bg-white text-crimson'
-                            : 'border-amber-200 bg-amber-50 text-amber-800'
+                            ? 'border-rose-200 bg-white text-rose-700'
+                            : 'border-amber-200 bg-amber-50 text-amber-700'
                       }`}
                     >
                       {item.status_label}
@@ -170,7 +170,7 @@ export default function DeliverablesChecklist({
                   <button
                     type="button"
                     onClick={() => startEdit(item)}
-                    className="rounded-md p-1 text-stone-400 hover:bg-editorial-muted hover:text-obsidian"
+                    className="rounded-md p-1 text-slate-400 hover:bg-brand-soft hover:text-brand"
                     aria-label="Edit checklist item"
                   >
                     <Pencil className="h-3.5 w-3.5" />
@@ -178,7 +178,7 @@ export default function DeliverablesChecklist({
                   <button
                     type="button"
                     onClick={() => onDeleteItem(item.id)}
-                    className="rounded-md p-1 text-stone-400 hover:bg-crimson-light hover:text-crimson"
+                    className="rounded-md p-1 text-slate-400 hover:bg-rose-50 hover:text-rose-600"
                     aria-label="Delete checklist item"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
@@ -189,18 +189,18 @@ export default function DeliverablesChecklist({
           );
         })}
 
-        <form onSubmit={handleAdd} className="mt-3 flex gap-2 pt-3 border-t border-editorial-border">
+        <form onSubmit={handleAdd} className="mt-3 flex gap-2 pt-3 border-t border-surface-border">
           <input
             type="text"
             value={newTitle}
             onChange={(e) => setNewTitle(e.target.value)}
             placeholder="Add custom deliverable (starts as To be confirmed)…"
-            className="flex-1 rounded-lg border border-editorial-border bg-editorial-bg/70 px-3.5 py-2 text-xs text-obsidian placeholder:text-stone-400 focus:border-obsidian focus:bg-white focus:outline-none"
+            className="flex-1 rounded-lg border border-surface-border bg-surface-bg px-3.5 py-2 text-xs text-navy-dark placeholder:text-slate-400 focus:border-brand focus:bg-white focus:outline-none"
           />
           <button
             type="submit"
             disabled={!newTitle.trim()}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-obsidian px-4 py-2 text-xs font-bold text-white hover:bg-crimson disabled:opacity-40 transition"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-brand px-4 py-2 text-xs font-semibold text-white hover:bg-brand-hover disabled:opacity-40 transition"
           >
             <Plus className="h-3.5 w-3.5" />
             Add

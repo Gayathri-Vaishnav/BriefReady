@@ -9,7 +9,9 @@ import {
   X,
   CheckCircle2,
   AlertTriangle,
+  ArrowDown,
   ArrowRight,
+  FileText,
   FileCheck2,
 } from 'lucide-react';
 import {
@@ -78,6 +80,10 @@ export default function App() {
     }, 3000);
   }
 
+  function scrollToAnalyzer() {
+    document.getElementById('analyzer')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
   async function runAnalysis(textToAnalyze, projectTypeOverride) {
     const cleaned = (textToAnalyze || '').trim();
     if (cleaned.length < 3) {
@@ -119,6 +125,12 @@ export default function App() {
     runAnalysis(sample.text, sample.suggestedType || null);
   }
 
+  function handleClearInput() {
+    setDraftText('');
+    setSelectedProjectType('');
+    setError('');
+  }
+
   function handleReset() {
     setBrief(null);
     setIsLocked(false);
@@ -131,6 +143,7 @@ export default function App() {
     setLastUpdates([]);
     setUnparsedSegments([]);
     setError('');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   function handleSelectItem(itemId, fromSourcePane) {
@@ -400,82 +413,75 @@ export default function App() {
       )
     : [];
 
-  const activeStep = !brief
-    ? 1
-    : brief.contradictions.length > 0 || lastUpdates.length > 0
-      ? 3
-      : 2;
+  const workflowStages = [
+    { n: 1, title: 'Submit Idea', status: brief ? 'Done' : 'In Progress' },
+    { n: 2, title: 'Understand Requirements', status: brief ? 'Done' : 'Not Started' },
+    { n: 3, title: 'Review Requirements', status: brief ? 'In Progress' : 'Not Started' },
+    {
+      n: 4,
+      title: 'Answer Questions',
+      status: lastUpdates.length > 0 ? 'Done' : brief ? 'In Progress' : 'Not Started',
+    },
+    {
+      n: 5,
+      title: 'Refine Project Plan',
+      status: brief?.contradictions?.length > 0 ? 'In Progress' : lastUpdates.length > 0 ? 'Done' : 'Not Started',
+    },
+    { n: 6, title: 'Get Project Brief', status: brief ? 'Ready' : 'Not Started' },
+    { n: 7, title: 'Share With Developers', status: brief ? 'Ready' : 'Not Started' },
+  ];
+
+  const overviewRows = [
+    { label: 'Project overview', status: brief ? 'Ready' : 'Pending', desc: brief ? `${brief.project_type} brief verified` : 'Awaiting project description' },
+    { label: 'Confirmed requirements', status: brief ? 'Ready' : 'Pending', desc: brief ? `${brief.stats.confirmed_count} quote-backed item(s)` : 'Awaiting project description' },
+    { label: 'Unclear wording', status: brief ? (brief.stats.unclear_count > 0 ? 'Needs Review' : 'Ready') : 'Pending', desc: brief ? `${brief.stats.unclear_count} vague or tentative phrase(s)` : 'Awaiting project description' },
+    { label: 'Missing scope', status: brief ? (brief.stats.missing_count > 0 ? 'Needs Review' : 'Ready') : 'Pending', desc: brief ? `${brief.stats.missing_count} item(s) To be confirmed` : 'Awaiting project description' },
+    { label: 'Negations / exclusions', status: brief ? 'Ready' : 'Pending', desc: brief ? `${brief.stats.negations_detected} explicit exclusion(s)` : 'Awaiting project description' },
+    { label: 'Clarification questions', status: brief ? 'Ready' : 'Pending', desc: brief ? `${brief.questions.length} choice-based question(s)` : 'Awaiting project description' },
+    { label: 'Client reply evidence', status: lastUpdates.length > 0 ? 'Ready' : 'Pending', desc: lastUpdates.length > 0 ? `${lastUpdates.length} update(s) recorded` : 'Paste client reply below' },
+    { label: 'Contradiction review', status: brief?.contradictions?.length > 0 ? 'Flagged' : brief ? 'Clear' : 'Pending', desc: brief?.contradictions?.length > 0 ? `${brief.contradictions.length} conflict(s) detected` : 'No conflicts detected yet' },
+    { label: 'Deliverables checklist', status: brief ? 'Ready' : 'Pending', desc: brief ? `${brief.checklist.length} checklist item(s)` : 'Awaiting project description' },
+    { label: 'Pending decisions', status: brief ? (brief.stats.missing_count > 0 ? 'Pending' : 'Ready') : 'Pending', desc: brief ? 'Kept strictly To be confirmed' : 'Awaiting project description' },
+  ];
 
   return (
-    <div className="min-h-screen flex flex-col text-obsidian">
-      {/* Winning-Level Obsidian Command Header */}
-      <header className="obsidian-grid border-b border-obsidian text-white">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3.5 sm:px-6">
-          <div className="flex items-center gap-3">
-            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-crimson text-white shadow-crimson">
-              <FileCheck2 className="h-5 w-5" />
-            </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <h1 className="font-serif text-[22px] font-semibold leading-none tracking-tight text-white">
-                  BriefReady
-                </h1>
-                <span className="rounded bg-crimson/20 border border-crimson/50 px-1.5 py-0.5 text-[9.5px] font-extrabold uppercase tracking-[0.12em] text-rose-300">
-                  Round 2
-                </span>
-              </div>
-              <p className="mt-0.5 text-[11px] text-stone-400">
-                Evidence-Grounded Project Brief Reviewer · Zero Login
-              </p>
-            </div>
-          </div>
-
-          {/* Live 3-Step Workflow Strip */}
-          <nav
-            aria-label="Workflow progress"
-            className="hidden md:flex items-center gap-1.5 rounded-full border border-stone-800 bg-obsidian-soft/90 px-2.5 py-1.5 text-[11px]"
+    <div className="min-h-screen flex flex-col bg-surface-bg text-navy-dark">
+      {/* Deep Navy Top Header (matching screenshot 1) */}
+      <header className="sticky top-0 z-40 bg-navy text-white shadow-sm">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
+          <button
+            type="button"
+            onClick={handleReset}
+            className="flex items-center gap-2.5 text-left"
           >
-            {[
-              { n: 1, label: 'Source Request' },
-              { n: 2, label: 'Verified Brief' },
-              { n: 3, label: 'Reply & Conflicts' },
-            ].map((step, i) => {
-              const reached = activeStep >= step.n;
-              return (
-                <React.Fragment key={step.n}>
-                  <span
-                    className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 font-semibold transition ${
-                      activeStep === step.n
-                        ? 'bg-crimson text-white'
-                        : reached
-                          ? 'text-emerald-300'
-                          : 'text-stone-500'
-                    }`}
-                  >
-                    <span className="font-mono text-[10px]">{step.n}</span>
-                    {step.label}
-                  </span>
-                  {i < 2 && <span className="text-stone-700">›</span>}
-                </React.Fragment>
-              );
-            })}
-          </nav>
-
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-stone-700 bg-obsidian-soft px-3 py-1 text-[11px] font-semibold text-stone-200">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-              {healthInfo?.llm_configured
-                ? 'Live LLM + Evidence Gate'
-                : 'Evidence Gate Active'}
+            <FileText className="h-5 w-5 text-white/90" />
+            <span className="text-lg font-bold tracking-tight text-white">
+              BriefReady
             </span>
-            {brief && (
+          </button>
+
+          <div className="flex items-center gap-3">
+            <span className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-[11px] font-medium text-indigo-100">
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+              {healthInfo?.llm_configured ? 'Live LLM + Evidence Gate' : 'Evidence Gate Active'}
+            </span>
+
+            {brief ? (
               <button
                 type="button"
                 onClick={handleReset}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-stone-600 bg-obsidian-soft px-3 py-1.5 text-xs font-bold text-white hover:border-crimson hover:bg-crimson transition"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-white px-4 py-2 text-xs font-bold text-navy hover:bg-brand-soft transition"
               >
                 <RotateCcw className="h-3.5 w-3.5" />
                 New Request
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={scrollToAnalyzer}
+                className="rounded-lg bg-white px-4 py-2 text-xs font-bold text-navy hover:bg-brand-soft transition"
+              >
+                Start Reviewing
               </button>
             )}
           </div>
@@ -483,62 +489,100 @@ export default function App() {
       </header>
 
       {/* Main Content */}
-      <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6">
-        {/* Editorial Hero Banner (only on landing state) */}
+      <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-8 sm:px-6 space-y-8">
+        {/* Clean 2-Column Hero (exact layout from screenshot 1) */}
         {!brief && (
-          <div className="obsidian-grid relative mb-6 overflow-hidden rounded-2xl border border-obsidian p-6 sm:p-9 text-white shadow-elevated">
-            <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-crimson via-crimson to-rose-400" />
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
-              <div className="lg:col-span-8">
-                <p className="inline-flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-[0.18em] text-rose-400">
-                  HackTheFuture · Round 2 — The Build
-                </p>
-                <h2 className="mt-3 font-serif text-3xl sm:text-[42px] font-semibold leading-[1.08] tracking-tight text-white">
-                  Turn vague client messages into{' '}
-                  <span className="italic text-rose-300">evidence-backed</span>{' '}
-                  project briefs.
-                </h2>
-                <p className="mt-3 max-w-2xl text-sm leading-relaxed text-stone-300">
-                  Paste any raw email or chat message. Every{' '}
-                  <strong className="text-emerald-300">Confirmed</strong> claim must cite an exact substring verbatim. Vague &amp; tentative phrases become{' '}
-                  <strong className="text-white">&ldquo;Which did you mean?&rdquo;</strong> choices, and client reply contradictions are caught automatically.
-                </p>
+          <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center pt-2 pb-2">
+            {/* Left Headline & CTAs */}
+            <div className="lg:col-span-6 space-y-5">
+              <h1 className="text-4xl sm:text-[52px] font-extrabold leading-[1.08] tracking-tight text-navy-dark">
+                Make the unknown visible before work begins
+              </h1>
+              <p className="text-lg leading-relaxed text-slate-600 max-w-xl">
+                Paste a client request to separate evidenced requirements, unclear wording, and missing scope.
+              </p>
+              <div className="flex flex-wrap items-center gap-3 pt-1">
+                <button
+                  type="button"
+                  onClick={scrollToAnalyzer}
+                  className="inline-flex items-center gap-2 rounded-lg bg-brand px-6 py-3 text-sm font-semibold text-white shadow-sm hover:bg-brand-hover transition"
+                >
+                  Start Reviewing
+                  <ArrowDown className="h-4 w-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handlePickSample(SAMPLE_REQUESTS[0])}
+                  className="inline-flex items-center gap-2 rounded-lg border border-surface-strong bg-white px-6 py-3 text-sm font-semibold text-navy-dark hover:border-brand hover:text-brand transition"
+                >
+                  Load Sample Request
+                </button>
               </div>
+            </div>
 
-              <div className="lg:col-span-4 grid grid-cols-3 gap-2.5 text-center">
-                <div className="rounded-xl border border-stone-800 bg-obsidian-soft/90 px-2.5 py-3">
-                  <div className="font-serif text-2xl font-semibold text-white">
-                    53→0
+            {/* Right Sample Review Output Preview Card */}
+            <div className="lg:col-span-6">
+              <div className="rounded-2xl border border-surface-border bg-white p-6 shadow-elevated space-y-4">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-sm font-bold text-navy-dark">
+                    Sample review output
+                  </span>
+                  <span className="rounded-full border border-brand-border bg-brand-soft px-3 py-1 text-xs font-semibold text-brand">
+                    Website Development
+                  </span>
+                </div>
+
+                <div>
+                  <div className="mb-1.5 text-xs font-medium text-slate-500">
+                    Client request
                   </div>
-                  <div className="mt-1 text-[10px] font-semibold uppercase tracking-wider text-stone-400">
-                    False Conf.
+                  <div className="rounded-xl bg-surface-muted px-4 py-3 text-sm text-navy-dark">
+                    &ldquo;Build a modern website quickly. It should look attractive and be easy to use.&rdquo;
                   </div>
                 </div>
-                <div className="rounded-xl border border-stone-800 bg-obsidian-soft/90 px-2.5 py-3">
-                  <div className="font-serif text-2xl font-semibold text-emerald-400">
-                    17/17
+
+                <div className="space-y-3 pt-1">
+                  <div className="border-b border-surface-border pb-3">
+                    <span className="inline-block rounded-md border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-emerald-700">
+                      Confirmed
+                    </span>
+                    <div className="mt-1.5 text-sm font-bold text-navy-dark">
+                      Build a website
+                    </div>
+                    <div className="mt-0.5 text-xs text-slate-500">
+                      Evidence: <span className="font-mono text-navy-dark">&ldquo;website&rdquo;</span>
+                    </div>
                   </div>
-                  <div className="mt-1 text-[10px] font-semibold uppercase tracking-wider text-stone-400">
-                    Negations
+
+                  <div className="border-b border-surface-border pb-3">
+                    <span className="inline-block rounded-md border border-amber-200 bg-amber-50 px-2.5 py-0.5 text-xs font-semibold text-amber-700">
+                      Unclear
+                    </span>
+                    <div className="mt-1.5 text-sm font-bold text-navy-dark">
+                      &ldquo;modern&rdquo;, &ldquo;quickly&rdquo;, &ldquo;attractive&rdquo;, &ldquo;easy to use&rdquo;
+                    </div>
+                    <div className="mt-0.5 text-xs text-slate-500">
+                      Subjective goals without pages, examples, or launch date.
+                    </div>
                   </div>
-                </div>
-                <div className="rounded-xl border border-stone-800 bg-obsidian-soft/90 px-2.5 py-3">
-                  <div className="font-serif text-2xl font-semibold text-rose-400">
-                    &lt;60s
-                  </div>
-                  <div className="mt-1 text-[10px] font-semibold uppercase tracking-wider text-stone-400">
-                    No Login
+
+                  <div>
+                    <span className="inline-block rounded-md border border-rose-200 bg-rose-50 px-2.5 py-0.5 text-xs font-semibold text-rose-700">
+                      Missing
+                    </span>
+                    <div className="mt-1.5 text-sm font-bold text-navy-dark">
+                      Required pages, content owner, deadline, and acceptance criteria
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
-          </div>
+          </section>
         )}
 
-        {/* Dual-Pane Workspace */}
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-          {/* LEFT PANE — Original Request */}
-          <div className={brief ? 'lg:col-span-5' : 'lg:col-span-7'}>
+        {/* Analyzer (when empty) OR Dual-Pane Brief Workspace (when analyzed) */}
+        {!brief ? (
+          <>
             <SourcePane
               draftText={draftText}
               onDraftTextChange={setDraftText}
@@ -549,309 +593,337 @@ export default function App() {
               onToggleLock={() => setIsLocked((prev) => !prev)}
               onAnalyze={() => runAnalysis(draftText, selectedProjectType || null)}
               onPickSample={handlePickSample}
+              onClear={handleClearInput}
               isAnalyzing={isAnalyzing}
               activeItemId={activeItemId}
               onSelectItem={handleSelectItem}
               error={error}
             />
-          </div>
 
-          {/* RIGHT PANE — Empty Guide OR Full Verified Brief */}
-          <div className={brief ? 'lg:col-span-7 space-y-5' : 'lg:col-span-5'}>
-            {!brief ? (
-              <div className="card-accent-top rounded-xl border border-editorial-border bg-white p-6 shadow-card space-y-5">
+            {/* How BriefReady Works 7-Step Flow (matching screenshot 2) */}
+            <section className="space-y-4">
+              <div>
+                <h2 className="text-xl font-bold tracking-tight text-navy-dark">
+                  How BriefReady Works
+                </h2>
+                <p className="text-sm text-slate-500">
+                  From vague project ideas to clear, development-ready specifications.
+                </p>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2">
+                {workflowStages.map((stage, idx) => {
+                  const isActive = stage.status === 'In Progress';
+                  return (
+                    <React.Fragment key={stage.n}>
+                      <div
+                        className={`rounded-xl border px-4 py-2.5 transition ${
+                          isActive
+                            ? 'border-brand bg-brand-soft shadow-sm'
+                            : 'border-surface-border bg-white'
+                        }`}
+                      >
+                        <div className="text-xs font-bold text-navy-dark whitespace-nowrap">
+                          {stage.n}. {stage.title}
+                        </div>
+                        <div
+                          className={`mt-0.5 text-[11px] font-medium ${
+                            isActive ? 'text-brand' : 'text-slate-400'
+                          }`}
+                        >
+                          {stage.status}
+                        </div>
+                      </div>
+                      {idx < workflowStages.length - 1 && (
+                        <ArrowRight className="h-4 w-4 text-brand-muted shrink-0" />
+                      )}
+                    </React.Fragment>
+                  );
+                })}
+              </div>
+            </section>
+
+            {/* 2-Column Project Brief Structure Card (matching screenshot 3) */}
+            <section className="rounded-2xl border border-brand-border bg-white p-6 shadow-card space-y-5">
+              <div className="flex items-start gap-3">
+                <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-navy text-white">
+                  <FileCheck2 className="h-5 w-5" />
+                </span>
                 <div>
-                  <p className="text-[10.5px] font-extrabold uppercase tracking-[0.14em] text-crimson">
-                    How It Works
+                  <h2 className="text-lg font-bold text-navy-dark">
+                    Get Your Evidence-Backed Project Brief
+                  </h2>
+                  <p className="text-sm text-slate-500">
+                    Generated once your client request is analyzed — every claim backed by verbatim quotes.
                   </p>
-                  <h3 className="mt-1 font-serif text-xl font-semibold text-obsidian">
-                    Three checks between a vague chat and sign-off.
-                  </h3>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-4">
+                {overviewRows.map((row) => (
+                  <div
+                    key={row.label}
+                    className="flex items-start justify-between gap-3 border-b border-surface-border pb-3"
+                  >
+                    <div>
+                      <div className="text-sm font-bold text-navy-dark">{row.label}</div>
+                      <div className="text-xs text-slate-500 mt-0.5">{row.desc}</div>
+                    </div>
+                    <span className="shrink-0 rounded-md border border-amber-200 bg-amber-50 px-2.5 py-0.5 text-[11px] font-semibold text-amber-700">
+                      {row.status}
+                    </span>
+                  </div>
+                ))}
+              </div>
+
+              <button
+                type="button"
+                onClick={scrollToAnalyzer}
+                className="inline-flex items-center gap-2 rounded-lg bg-brand px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand-hover transition"
+              >
+                Go to Request Box
+                <ArrowRight className="h-4 w-4" />
+              </button>
+            </section>
+          </>
+        ) : (
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+            {/* LEFT PANE — Locked Source View */}
+            <div className="lg:col-span-5">
+              <SourcePane
+                draftText={draftText}
+                onDraftTextChange={setDraftText}
+                selectedProjectType={selectedProjectType}
+                onSelectProjectType={setSelectedProjectType}
+                brief={brief}
+                isLocked={isLocked}
+                onToggleLock={() => setIsLocked((prev) => !prev)}
+                onAnalyze={() => runAnalysis(draftText, selectedProjectType || null)}
+                onPickSample={handlePickSample}
+                onClear={handleClearInput}
+                isAnalyzing={isAnalyzing}
+                activeItemId={activeItemId}
+                onSelectItem={handleSelectItem}
+                error={error}
+              />
+            </div>
+
+            {/* RIGHT PANE — Verified Draft Brief */}
+            <div className="lg:col-span-7 space-y-5">
+              {/* Action Bar */}
+              <div className="flex flex-wrap items-center justify-between gap-2.5 rounded-2xl border border-surface-border bg-white px-5 py-3.5 shadow-card">
+                <div className="flex items-center gap-2.5">
+                  <h2 className="text-sm font-bold text-navy-dark">Draft Brief</h2>
+                  <select
+                    aria-label="Brief project type"
+                    value={brief.project_type}
+                    onChange={(e) => handleChangeChecklistType(e.target.value)}
+                    className="rounded-lg border border-brand-border bg-brand-soft px-2.5 py-1 text-xs font-semibold text-brand focus:outline-none"
+                  >
+                    {PROJECT_TYPES.map((t) => (
+                      <option key={t} value={t}>
+                        {t}
+                      </option>
+                    ))}
+                  </select>
                 </div>
 
-                <ol className="space-y-3.5 text-sm text-stone-700">
-                  <li className="flex gap-3">
-                    <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-obsidian font-mono text-xs font-bold text-white">
-                      01
-                    </span>
-                    <div>
-                      <div className="font-bold text-obsidian">Keep source wording locked</div>
-                      <p className="text-xs leading-relaxed text-stone-500">
-                        Confirmed items stay visually tied to exact quotes via green/amber highlight sync.
-                      </p>
-                    </div>
-                  </li>
-                  <li className="flex gap-3">
-                    <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-obsidian font-mono text-xs font-bold text-white">
-                      02
-                    </span>
-                    <div>
-                      <div className="font-bold text-obsidian">Run the Deterministic Evidence Gate</div>
-                      <p className="text-xs leading-relaxed text-stone-500">
-                        Python verifies verbatim quotes, catches negations (&ldquo;no login needed&rdquo;), and blocks tentative guesses (&ldquo;maybe later&rdquo;).
-                      </p>
-                    </div>
-                  </li>
-                  <li className="flex gap-3">
-                    <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-obsidian font-mono text-xs font-bold text-white">
-                      03
-                    </span>
-                    <div>
-                      <div className="font-bold text-obsidian">Close the reply &amp; contradiction loop</div>
-                      <p className="text-xs leading-relaxed text-stone-500">
-                        Paste a client reply like <span className="font-mono text-obsidian">1B, 2A</span> to store full evidence and flag reversals instantly.
-                      </p>
-                    </div>
-                  </li>
-                </ol>
-
-                <div className="border-t border-editorial-border pt-4">
-                  <p className="mb-2 text-[10px] font-extrabold uppercase tracking-[0.14em] text-stone-400">
-                    Fastest Judge Demo
-                  </p>
+                <div className="flex flex-wrap items-center gap-2">
                   <button
                     type="button"
-                    onClick={() => handlePickSample(SAMPLE_REQUESTS[0])}
-                    className="group w-full flex items-center justify-between gap-3 rounded-xl bg-obsidian px-4 py-3 text-left text-white shadow-card hover:bg-crimson transition"
+                    onClick={handleCopyDraftBrief}
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-brand px-3.5 py-2 text-xs font-semibold text-white hover:bg-brand-hover transition"
                   >
-                    <div className="min-w-0">
-                      <div className="text-xs font-bold">Run Sample #1 Instantly</div>
-                      <div className="truncate font-mono text-[11px] text-stone-300 group-hover:text-rose-100">
-                        &ldquo;{SAMPLE_REQUESTS[0].text}&rdquo;
-                      </div>
-                    </div>
-                    <ArrowRight className="h-4 w-4 shrink-0 group-hover:translate-x-0.5 transition" />
+                    <Copy className="h-3.5 w-3.5" />
+                    Copy Draft Brief
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleCopyQuestions}
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-surface-border bg-white px-3.5 py-2 text-xs font-semibold text-navy-dark hover:border-brand hover:bg-brand-soft hover:text-brand transition"
+                  >
+                    <Copy className="h-3.5 w-3.5" />
+                    Copy Prioritised Questions
                   </button>
                 </div>
               </div>
-            ) : (
-              <>
-                {/* Top Action Bar */}
-                <div className="card-accent-top flex flex-wrap items-center justify-between gap-2.5 rounded-xl border border-editorial-border bg-white px-5 py-3.5 pt-4 shadow-card">
-                  <div className="flex items-center gap-2.5">
-                    <h2 className="text-xs font-extrabold uppercase tracking-[0.14em] text-obsidian">
-                      Draft Brief
-                    </h2>
-                    <select
-                      aria-label="Brief project type"
-                      value={brief.project_type}
-                      onChange={(e) => handleChangeChecklistType(e.target.value)}
-                      className="rounded-lg border border-editorial-border bg-editorial-bg px-2.5 py-1 text-xs font-bold text-obsidian focus:border-obsidian focus:outline-none"
-                    >
-                      {PROJECT_TYPES.map((t) => (
-                        <option key={t} value={t}>
-                          {t}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
 
-                  <div className="flex flex-wrap items-center gap-2">
-                    <button
-                      type="button"
-                      onClick={handleCopyDraftBrief}
-                      className="inline-flex items-center gap-1.5 rounded-lg bg-obsidian px-3.5 py-2 text-xs font-bold text-white hover:bg-crimson transition"
-                    >
-                      <Copy className="h-3.5 w-3.5" />
-                      Copy Draft Brief
-                    </button>
-                    <button
-                      type="button"
-                      onClick={handleCopyQuestions}
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-editorial-border bg-editorial-bg px-3.5 py-2 text-xs font-bold text-obsidian hover:border-crimson hover:bg-crimson-light hover:text-crimson transition"
-                    >
-                      <Copy className="h-3.5 w-3.5" />
-                      Copy Prioritised Questions
-                    </button>
-                  </div>
-                </div>
+              {/* Automated Check Disclaimer */}
+              <div className="flex items-center gap-2.5 rounded-xl border border-brand-border bg-brand-soft/60 px-4 py-2.5 text-xs font-medium text-navy-dark">
+                <ShieldCheck className="h-4 w-4 shrink-0 text-emerald-600" />
+                <span>
+                  Automated checks verify quote existence to reduce false confirmations.
+                  Please review before sending.
+                </span>
+              </div>
 
-                {/* Required Automated Check Note */}
-                <div className="flex items-center gap-2.5 rounded-lg border border-editorial-border bg-editorial-muted/90 px-4 py-2.5 text-xs font-medium text-stone-700">
-                  <ShieldCheck className="h-4 w-4 shrink-0 text-emerald-700" />
-                  <span>
-                    Automated checks verify quote existence to reduce false confirmations.
-                    Please review before sending.
+              {/* Editable Executive Summary */}
+              <div className="rounded-2xl border border-surface-border bg-white p-5 shadow-card">
+                <div className="flex items-center justify-between gap-2 mb-1.5">
+                  <span className="text-xs font-semibold text-slate-500">
+                    Project Summary (click to edit)
                   </span>
-                </div>
-
-                {/* Editable Project Summary */}
-                <div className="rounded-xl border border-editorial-border bg-white p-5 shadow-sm">
-                  <div className="flex items-center justify-between gap-2 mb-1.5">
-                    <span className="text-[10.5px] font-extrabold uppercase tracking-[0.14em] text-stone-400">
-                      Executive Summary · Click to edit
-                    </span>
-                    {!editingSummary && (
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setSummaryDraft(brief.project_summary);
-                          setEditingSummary(true);
-                        }}
-                        className="inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-[11px] font-bold text-stone-500 hover:bg-editorial-muted hover:text-obsidian transition"
-                      >
-                        <Pencil className="h-3 w-3" />
-                        Edit
-                      </button>
-                    )}
-                  </div>
-
-                  {editingSummary ? (
-                    <div className="space-y-2">
-                      <textarea
-                        value={summaryDraft}
-                        onChange={(e) => setSummaryDraft(e.target.value)}
-                        rows={2}
-                        className="w-full rounded-lg border border-obsidian bg-editorial-bg px-3.5 py-2 text-sm text-obsidian focus:bg-white focus:outline-none"
-                      />
-                      <div className="flex justify-end gap-1.5">
-                        <button
-                          type="button"
-                          onClick={() => setEditingSummary(false)}
-                          className="inline-flex items-center gap-1 rounded-lg border border-editorial-border px-3 py-1.5 text-xs font-semibold text-stone-600"
-                        >
-                          <X className="h-3.5 w-3.5" />
-                          Cancel
-                        </button>
-                        <button
-                          type="button"
-                          onClick={handleSaveSummary}
-                          className="inline-flex items-center gap-1 rounded-lg bg-obsidian px-3 py-1.5 text-xs font-bold text-white hover:bg-crimson"
-                        >
-                          <Check className="h-3.5 w-3.5" />
-                          Save
-                        </button>
-                      </div>
-                    </div>
-                  ) : (
-                    <p
+                  {!editingSummary && (
+                    <button
+                      type="button"
                       onClick={() => {
                         setSummaryDraft(brief.project_summary);
                         setEditingSummary(true);
                       }}
-                      className="font-serif text-[18px] leading-relaxed text-obsidian cursor-text"
-                      title="Click to edit summary"
+                      className="inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-xs font-semibold text-slate-500 hover:bg-brand-soft hover:text-brand transition"
                     >
-                      {brief.project_summary}
-                    </p>
+                      <Pencil className="h-3 w-3" />
+                      Edit
+                    </button>
                   )}
                 </div>
 
-                {/* Three-Way Classification Filter & Items */}
-                <section className="space-y-3">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <div className="flex flex-wrap items-center gap-1.5">
-                      {[
-                        { id: 'all', label: `All (${brief.items.length})` },
-                        {
-                          id: 'confirmed',
-                          label: `Confirmed (${brief.stats.confirmed_count})`,
-                        },
-                        {
-                          id: 'unclear',
-                          label: `Unclear (${brief.stats.unclear_count})`,
-                        },
-                        {
-                          id: 'missing',
-                          label: `Missing (${brief.stats.missing_count})`,
-                        },
-                      ].map((tab) => (
-                        <button
-                          key={tab.id}
-                          type="button"
-                          onClick={() => setFilterClass(tab.id)}
-                          className={`rounded-full border px-3.5 py-1 text-xs font-bold transition ${
-                            filterClass === tab.id
-                              ? 'border-obsidian bg-obsidian text-white shadow-sm'
-                              : 'border-editorial-border bg-white text-stone-700 hover:border-obsidian'
-                          }`}
-                        >
-                          {tab.label}
-                        </button>
-                      ))}
+                {editingSummary ? (
+                  <div className="space-y-2">
+                    <textarea
+                      value={summaryDraft}
+                      onChange={(e) => setSummaryDraft(e.target.value)}
+                      rows={2}
+                      className="w-full rounded-lg border border-brand bg-surface-bg px-3.5 py-2 text-sm text-navy-dark focus:bg-white focus:outline-none"
+                    />
+                    <div className="flex justify-end gap-1.5">
+                      <button
+                        type="button"
+                        onClick={() => setEditingSummary(false)}
+                        className="inline-flex items-center gap-1 rounded-lg border border-surface-border px-3 py-1.5 text-xs font-semibold text-slate-600"
+                      >
+                        <X className="h-3.5 w-3.5" />
+                        Cancel
+                      </button>
+                      <button
+                        type="button"
+                        onClick={handleSaveSummary}
+                        className="inline-flex items-center gap-1 rounded-lg bg-brand px-3 py-1.5 text-xs font-semibold text-white hover:bg-brand-hover"
+                      >
+                        <Check className="h-3.5 w-3.5" />
+                        Save
+                      </button>
                     </div>
+                  </div>
+                ) : (
+                  <p
+                    onClick={() => {
+                      setSummaryDraft(brief.project_summary);
+                      setEditingSummary(true);
+                    }}
+                    className="text-[15.5px] font-medium leading-relaxed text-navy-dark cursor-text"
+                    title="Click to edit summary"
+                  >
+                    {brief.project_summary}
+                  </p>
+                )}
+              </div>
 
-                    <button
-                      type="button"
-                      onClick={handleAddBriefItem}
-                      className="inline-flex items-center gap-1 rounded-lg border border-editorial-border bg-white px-3 py-1.5 text-xs font-bold text-obsidian hover:border-crimson hover:text-crimson transition"
-                    >
-                      <Plus className="h-3.5 w-3.5" />
-                      Add Item
-                    </button>
+              {/* Three-Way Classification Filter & Items */}
+              <section className="space-y-3">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    {[
+                      { id: 'all', label: `All (${brief.items.length})` },
+                      { id: 'confirmed', label: `Confirmed (${brief.stats.confirmed_count})` },
+                      { id: 'unclear', label: `Unclear (${brief.stats.unclear_count})` },
+                      { id: 'missing', label: `Missing (${brief.stats.missing_count})` },
+                    ].map((tab) => (
+                      <button
+                        key={tab.id}
+                        type="button"
+                        onClick={() => setFilterClass(tab.id)}
+                        className={`rounded-full border px-3.5 py-1 text-xs font-semibold transition ${
+                          filterClass === tab.id
+                            ? 'border-brand bg-brand text-white shadow-sm'
+                            : 'border-surface-border bg-white text-slate-600 hover:border-brand hover:text-brand'
+                        }`}
+                      >
+                        {tab.label}
+                      </button>
+                    ))}
                   </div>
 
-                  <div className="space-y-2.5">
-                    {filteredItems.length === 0 ? (
-                      <div className="rounded-xl border border-dashed border-editorial-strong bg-white p-6 text-center text-xs text-stone-500">
-                        No items in this category yet.
-                      </div>
-                    ) : (
-                      filteredItems.map((item) => (
-                        <BriefItemCard
-                          key={item.id}
-                          item={item}
-                          isActive={item.id === activeItemId}
-                          onSelect={handleSelectItem}
-                          onUpdate={handleUpdateItem}
-                          onDelete={handleDeleteItem}
-                        />
-                      ))
-                    )}
-                  </div>
-                </section>
+                  <button
+                    type="button"
+                    onClick={handleAddBriefItem}
+                    className="inline-flex items-center gap-1 rounded-lg border border-surface-border bg-white px-3 py-1.5 text-xs font-semibold text-navy-dark hover:border-brand hover:text-brand transition"
+                  >
+                    <Plus className="h-3.5 w-3.5" />
+                    Add Item
+                  </button>
+                </div>
 
-                {/* Signature Feature: Which Did You Mean? */}
-                <ClarificationSection
-                  questions={brief.questions}
-                  onResolveOption={handleResolveOption}
-                  onCopyQuestions={handleCopyQuestions}
-                />
+                <div className="space-y-2.5">
+                  {filteredItems.length === 0 ? (
+                    <div className="rounded-xl border border-dashed border-surface-strong bg-white p-6 text-center text-xs text-slate-500">
+                      No items in this category yet.
+                    </div>
+                  ) : (
+                    filteredItems.map((item) => (
+                      <BriefItemCard
+                        key={item.id}
+                        item={item}
+                        isActive={item.id === activeItemId}
+                        onSelect={handleSelectItem}
+                        onUpdate={handleUpdateItem}
+                        onDelete={handleDeleteItem}
+                      />
+                    ))
+                  )}
+                </div>
+              </section>
 
-                {/* Client Reply Loop & Contradiction Review */}
-                <ClientReplyPanel
-                  replyText={replyText}
-                  onReplyTextChange={setReplyText}
-                  onSubmitReply={handleSubmitReply}
-                  isApplying={isApplyingReply}
-                  suggestedReply={
-                    activeSample?.sampleReply ||
-                    '1B, 2A, actually we do need user login'
-                  }
-                  lastUpdates={lastUpdates}
-                  unparsedSegments={unparsedSegments}
-                  contradictions={brief.contradictions}
-                  onResolveContradiction={handleResolveContradiction}
-                />
+              {/* Signature Feature: Which Did You Mean? */}
+              <ClarificationSection
+                questions={brief.questions}
+                onResolveOption={handleResolveOption}
+                onCopyQuestions={handleCopyQuestions}
+              />
 
-                {/* Deliverables Checklist */}
-                <DeliverablesChecklist
-                  projectType={brief.project_type}
-                  checklist={brief.checklist}
-                  onChangeProjectType={handleChangeChecklistType}
-                  onToggleItem={handleToggleChecklist}
-                  onUpdateTitle={handleUpdateChecklistTitle}
-                  onAddItem={handleAddChecklistItem}
-                  onDeleteItem={handleDeleteChecklistItem}
-                />
-              </>
-            )}
+              {/* Client Reply Loop & Contradiction Review */}
+              <ClientReplyPanel
+                replyText={replyText}
+                onReplyTextChange={setReplyText}
+                onSubmitReply={handleSubmitReply}
+                isApplying={isApplyingReply}
+                suggestedReply={
+                  activeSample?.sampleReply ||
+                  '1B, 2A, actually we do need user login'
+                }
+                lastUpdates={lastUpdates}
+                unparsedSegments={unparsedSegments}
+                contradictions={brief.contradictions}
+                onResolveContradiction={handleResolveContradiction}
+              />
+
+              {/* Deliverables Checklist */}
+              <DeliverablesChecklist
+                projectType={brief.project_type}
+                checklist={brief.checklist}
+                onChangeProjectType={handleChangeChecklistType}
+                onToggleItem={handleToggleChecklist}
+                onUpdateTitle={handleUpdateChecklistTitle}
+                onAddItem={handleAddChecklistItem}
+                onDeleteItem={handleDeleteChecklistItem}
+              />
+            </div>
           </div>
-        </div>
+        )}
       </main>
 
       {/* Footer with Privacy Notice & Team Attribution */}
-      <footer className="mt-12 border-t border-editorial-border bg-white">
+      <footer className="mt-12 border-t border-surface-border bg-white">
         <div className="mx-auto max-w-7xl px-4 py-5 sm:px-6 space-y-2.5">
-          <p className="text-xs leading-relaxed text-stone-600">
-            <strong className="text-obsidian">Privacy &amp; Responsible Design:</strong>{' '}
+          <p className="text-xs leading-relaxed text-slate-600">
+            <strong className="text-navy-dark">Privacy &amp; Responsible Design:</strong>{' '}
             Pasted text is sent to a third-party LLM provider for extraction. BriefReady
             does not store it in a server database. Users should remove names, contact
             details, and confidential information before pasting.
           </p>
-          <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-stone-500 border-t border-editorial-border pt-2.5">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500 border-t border-surface-border pt-2.5">
             <span>
-              Built by <strong className="text-obsidian">Team AI Troops</strong> — Gayathri
+              Built by <strong className="text-navy-dark">Team AI Troops</strong> — Gayathri
               Vaishnav (CB.SC.U4AIE24337) &amp; Prakhar Goyal (CB.SC.U4AIE24366)
             </span>
             <span>Amrita Vishwa Vidyapeetham, Coimbatore · HackTheFuture Round 2</span>
@@ -863,10 +935,10 @@ export default function App() {
       {toast && (
         <div
           role="status"
-          className={`toast-enter fixed bottom-5 right-5 z-50 flex items-center gap-2 rounded-xl px-4 py-3 text-xs font-bold shadow-elevated ${
+          className={`toast-enter fixed bottom-5 right-5 z-50 flex items-center gap-2 rounded-xl px-4 py-3 text-xs font-semibold shadow-elevated ${
             toast.tone === 'error'
-              ? 'bg-crimson text-white'
-              : 'bg-obsidian text-white border border-stone-700'
+              ? 'bg-rose-600 text-white'
+              : 'bg-navy text-white'
           }`}
         >
           {toast.tone === 'error' ? (
