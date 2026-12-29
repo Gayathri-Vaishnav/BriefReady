@@ -11,7 +11,6 @@ import {
   AlertTriangle,
   ArrowRight,
   FileCheck2,
-  Sparkles,
 } from 'lucide-react';
 import {
   analyzeRequest,
@@ -492,7 +491,6 @@ export default function App() {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
               <div className="lg:col-span-8">
                 <p className="inline-flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-[0.18em] text-rose-400">
-                  <Sparkles className="h-3.5 w-3.5" />
                   HackTheFuture · Round 2 — The Build
                 </p>
                 <h2 className="mt-3 font-serif text-3xl sm:text-[42px] font-semibold leading-[1.08] tracking-tight text-white">

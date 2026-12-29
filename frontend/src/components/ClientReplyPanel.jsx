@@ -2,7 +2,6 @@ import React from 'react';
 import {
   Send,
   AlertOctagon,
-  Sparkles,
   Loader2,
   CheckCircle2,
   Info,
@@ -46,7 +45,6 @@ export default function ClientReplyPanel({
             onClick={() => onReplyTextChange(suggestedReply)}
             className="inline-flex items-center gap-1.5 rounded-lg border border-stone-600 bg-obsidian-soft px-3 py-1.5 text-xs font-semibold text-white hover:border-crimson hover:bg-crimson transition"
           >
-            <Sparkles className="h-3.5 w-3.5" />
             Try Sample Reply
           </button>
         )}
