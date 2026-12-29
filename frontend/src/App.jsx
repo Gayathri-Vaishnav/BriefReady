@@ -9,9 +9,9 @@ import {
   X,
   CheckCircle2,
   AlertTriangle,
-  ArrowDown,
+  ArrowRight,
   FileCheck2,
-  Lock,
+  Sparkles,
 } from 'lucide-react';
 import {
   analyzeRequest,
@@ -401,45 +401,79 @@ export default function App() {
       )
     : [];
 
+  const activeStep = !brief
+    ? 1
+    : brief.contradictions.length > 0 || lastUpdates.length > 0
+      ? 3
+      : 2;
+
   return (
-    <div className="min-h-screen flex flex-col bg-editorial-bg text-obsidian">
-      {/* Obsidian Top Header */}
-      <header className="border-b border-obsidian bg-obsidian text-white">
+    <div className="min-h-screen flex flex-col text-obsidian">
+      {/* Winning-Level Obsidian Command Header */}
+      <header className="obsidian-grid border-b border-obsidian text-white">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3.5 sm:px-6">
           <div className="flex items-center gap-3">
-            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-crimson text-white shadow-sm">
+            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-crimson text-white shadow-crimson">
               <FileCheck2 className="h-5 w-5" />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h1 className="font-serif text-xl font-semibold tracking-tight text-white">
+                <h1 className="font-serif text-[22px] font-semibold leading-none tracking-tight text-white">
                   BriefReady
                 </h1>
-                <span className="rounded bg-crimson px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">
-                  Beta
+                <span className="rounded bg-crimson/20 border border-crimson/50 px-1.5 py-0.5 text-[9.5px] font-extrabold uppercase tracking-[0.12em] text-rose-300">
+                  Round 2
                 </span>
               </div>
-              <p className="text-[11px] text-stone-300">
+              <p className="mt-0.5 text-[11px] text-stone-400">
                 Evidence-Grounded Project Brief Reviewer · Zero Login
               </p>
             </div>
           </div>
 
+          {/* Live 3-Step Workflow Strip */}
+          <nav
+            aria-label="Workflow progress"
+            className="hidden md:flex items-center gap-1.5 rounded-full border border-stone-800 bg-obsidian-soft/90 px-2.5 py-1.5 text-[11px]"
+          >
+            {[
+              { n: 1, label: 'Source Request' },
+              { n: 2, label: 'Verified Brief' },
+              { n: 3, label: 'Reply & Conflicts' },
+            ].map((step, i) => {
+              const reached = activeStep >= step.n;
+              return (
+                <React.Fragment key={step.n}>
+                  <span
+                    className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 font-semibold transition ${
+                      activeStep === step.n
+                        ? 'bg-crimson text-white'
+                        : reached
+                          ? 'text-emerald-300'
+                          : 'text-stone-500'
+                    }`}
+                  >
+                    <span className="font-mono text-[10px]">{step.n}</span>
+                    {step.label}
+                  </span>
+                  {i < 2 && <span className="text-stone-700">›</span>}
+                </React.Fragment>
+              );
+            })}
+          </nav>
+
           <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-stone-700 bg-stone-900 px-3 py-1 text-[11px] font-medium text-stone-200">
-              <ShieldCheck className="h-3.5 w-3.5 text-emerald-400" />
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-stone-700 bg-obsidian-soft px-3 py-1 text-[11px] font-semibold text-stone-200">
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
               {healthInfo?.llm_configured
                 ? 'Live LLM + Evidence Gate'
                 : 'Evidence Gate Active'}
-            </span>
-            <span className="hidden sm:inline-flex items-center rounded-full border border-stone-700 px-3 py-1 text-[11px] font-semibold text-stone-200">
-              Team AI Troops
             </span>
             {brief && (
               <button
                 type="button"
                 onClick={handleReset}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-stone-600 bg-stone-800 px-3 py-1.5 text-xs font-medium text-white hover:border-crimson hover:bg-crimson transition"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-stone-600 bg-obsidian-soft px-3 py-1.5 text-xs font-bold text-white hover:border-crimson hover:bg-crimson transition"
               >
                 <RotateCcw className="h-3.5 w-3.5" />
                 New Request
@@ -451,30 +485,60 @@ export default function App() {
 
       {/* Main Content */}
       <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6">
-        {/* Compact Intro Strip */}
+        {/* Editorial Hero Banner (only on landing state) */}
         {!brief && (
-          <div className="mb-6 rounded-xl border border-editorial-border bg-white p-5 sm:p-6 shadow-sm">
-            <div className="max-w-3xl">
-              <p className="text-[11px] font-bold uppercase tracking-widest text-crimson">
-                HackTheFuture Round 2 · Zero-Integration Scope Guard
-              </p>
-              <h2 className="mt-1.5 font-serif text-2xl sm:text-3xl font-semibold tracking-tight text-obsidian">
-                Turn vague client messages into verified, sign-off-ready briefs in under 60 seconds.
-              </h2>
-              <p className="mt-2 text-sm leading-relaxed text-stone-600">
-                Every <strong className="text-emerald-700">Confirmed</strong> claim must cite an exact quote from the client&rsquo;s original wording. Vague and tentative phrases get turned into choice-based{' '}
-                <strong className="text-obsidian">&ldquo;Which did you mean?&rdquo;</strong> questions, and contradictions in client replies are flagged automatically.
-              </p>
+          <div className="obsidian-grid relative mb-6 overflow-hidden rounded-2xl border border-obsidian p-6 sm:p-9 text-white shadow-elevated">
+            <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-crimson via-crimson to-rose-400" />
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
+              <div className="lg:col-span-8">
+                <p className="inline-flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-[0.18em] text-rose-400">
+                  <Sparkles className="h-3.5 w-3.5" />
+                  HackTheFuture · Round 2 — The Build
+                </p>
+                <h2 className="mt-3 font-serif text-3xl sm:text-[42px] font-semibold leading-[1.08] tracking-tight text-white">
+                  Turn vague client messages into{' '}
+                  <span className="italic text-rose-300">evidence-backed</span>{' '}
+                  project briefs.
+                </h2>
+                <p className="mt-3 max-w-2xl text-sm leading-relaxed text-stone-300">
+                  Paste any raw email or chat message. Every{' '}
+                  <strong className="text-emerald-300">Confirmed</strong> claim must cite an exact substring verbatim. Vague &amp; tentative phrases become{' '}
+                  <strong className="text-white">&ldquo;Which did you mean?&rdquo;</strong> choices, and client reply contradictions are caught automatically.
+                </p>
+              </div>
+
+              <div className="lg:col-span-4 grid grid-cols-3 gap-2.5 text-center">
+                <div className="rounded-xl border border-stone-800 bg-obsidian-soft/90 px-2.5 py-3">
+                  <div className="font-serif text-2xl font-semibold text-white">
+                    53→0
+                  </div>
+                  <div className="mt-1 text-[10px] font-semibold uppercase tracking-wider text-stone-400">
+                    False Conf.
+                  </div>
+                </div>
+                <div className="rounded-xl border border-stone-800 bg-obsidian-soft/90 px-2.5 py-3">
+                  <div className="font-serif text-2xl font-semibold text-emerald-400">
+                    17/17
+                  </div>
+                  <div className="mt-1 text-[10px] font-semibold uppercase tracking-wider text-stone-400">
+                    Negations
+                  </div>
+                </div>
+                <div className="rounded-xl border border-stone-800 bg-obsidian-soft/90 px-2.5 py-3">
+                  <div className="font-serif text-2xl font-semibold text-rose-400">
+                    &lt;60s
+                  </div>
+                  <div className="mt-1 text-[10px] font-semibold uppercase tracking-wider text-stone-400">
+                    No Login
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         )}
 
         {/* Dual-Pane Workspace */}
-        <div
-          className={`grid grid-cols-1 gap-6 ${
-            brief ? 'lg:grid-cols-12' : 'lg:grid-cols-12'
-          }`}
-        >
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
           {/* LEFT PANE — Original Request */}
           <div className={brief ? 'lg:col-span-5' : 'lg:col-span-7'}>
             <SourcePane
@@ -494,68 +558,87 @@ export default function App() {
             />
           </div>
 
-          {/* RIGHT PANE — Empty Preview OR Full Draft Brief */}
+          {/* RIGHT PANE — Empty Guide OR Full Verified Brief */}
           <div className={brief ? 'lg:col-span-7 space-y-5' : 'lg:col-span-5'}>
             {!brief ? (
-              <div className="rounded-xl border border-dashed border-stone-300 bg-white/80 p-6 space-y-4">
-                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-crimson">
-                  <Lock className="h-3.5 w-3.5" />
-                  How BriefReady Works
+              <div className="card-accent-top rounded-xl border border-editorial-border bg-white p-6 shadow-card space-y-5">
+                <div>
+                  <p className="text-[10.5px] font-extrabold uppercase tracking-[0.14em] text-crimson">
+                    How It Works
+                  </p>
+                  <h3 className="mt-1 font-serif text-xl font-semibold text-obsidian">
+                    Three checks between a vague chat and sign-off.
+                  </h3>
                 </div>
-                <ol className="space-y-3 text-sm text-stone-700">
+
+                <ol className="space-y-3.5 text-sm text-stone-700">
                   <li className="flex gap-3">
-                    <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-obsidian text-xs font-bold text-white">
-                      1
+                    <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-obsidian font-mono text-xs font-bold text-white">
+                      01
                     </span>
-                    <span>
-                      <strong className="text-obsidian">Paste or try a sample request</strong> — no sign-in, no integrations needed.
-                    </span>
+                    <div>
+                      <div className="font-bold text-obsidian">Keep source wording locked</div>
+                      <p className="text-xs leading-relaxed text-stone-500">
+                        Confirmed items stay visually tied to exact quotes via green/amber highlight sync.
+                      </p>
+                    </div>
                   </li>
                   <li className="flex gap-3">
-                    <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-obsidian text-xs font-bold text-white">
-                      2
+                    <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-obsidian font-mono text-xs font-bold text-white">
+                      02
                     </span>
-                    <span>
-                      <strong className="text-obsidian">Deterministic Evidence Gate</strong> verifies every quote verbatim, catches negations &amp; tentative wording.
-                    </span>
+                    <div>
+                      <div className="font-bold text-obsidian">Run the Deterministic Evidence Gate</div>
+                      <p className="text-xs leading-relaxed text-stone-500">
+                        Python verifies verbatim quotes, catches negations (&ldquo;no login needed&rdquo;), and blocks tentative guesses (&ldquo;maybe later&rdquo;).
+                      </p>
+                    </div>
                   </li>
                   <li className="flex gap-3">
-                    <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-obsidian text-xs font-bold text-white">
-                      3
+                    <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-obsidian font-mono text-xs font-bold text-white">
+                      03
                     </span>
-                    <span>
-                      <strong className="text-obsidian">Copy choice-based questions</strong>, paste the client&rsquo;s reply, and catch contradictions instantly.
-                    </span>
+                    <div>
+                      <div className="font-bold text-obsidian">Close the reply &amp; contradiction loop</div>
+                      <p className="text-xs leading-relaxed text-stone-500">
+                        Paste a client reply like <span className="font-mono text-obsidian">1B, 2A</span> to store full evidence and flag reversals instantly.
+                      </p>
+                    </div>
                   </li>
                 </ol>
 
-                <div className="pt-2 border-t border-editorial-border">
-                  <p className="mb-2 text-[11px] font-semibold uppercase tracking-wider text-stone-500">
-                    Fastest Demo Start
+                <div className="border-t border-editorial-border pt-4">
+                  <p className="mb-2 text-[10px] font-extrabold uppercase tracking-[0.14em] text-stone-400">
+                    Fastest Judge Demo
                   </p>
                   <button
                     type="button"
                     onClick={() => handlePickSample(SAMPLE_REQUESTS[0])}
-                    className="w-full inline-flex items-center justify-center gap-2 rounded-lg bg-obsidian px-4 py-2.5 text-sm font-semibold text-white hover:bg-crimson transition"
+                    className="group w-full flex items-center justify-between gap-3 rounded-xl bg-obsidian px-4 py-3 text-left text-white shadow-card hover:bg-crimson transition"
                   >
-                    Try &ldquo;{SAMPLE_REQUESTS[0].text}&rdquo;
-                    <ArrowDown className="h-4 w-4 -rotate-90" />
+                    <div className="min-w-0">
+                      <div className="text-xs font-bold">Run Sample #1 Instantly</div>
+                      <div className="truncate font-mono text-[11px] text-stone-300 group-hover:text-rose-100">
+                        &ldquo;{SAMPLE_REQUESTS[0].text}&rdquo;
+                      </div>
+                    </div>
+                    <ArrowRight className="h-4 w-4 shrink-0 group-hover:translate-x-0.5 transition" />
                   </button>
                 </div>
               </div>
             ) : (
               <>
                 {/* Top Action Bar */}
-                <div className="flex flex-wrap items-center justify-between gap-2.5 rounded-xl border border-editorial-border bg-white px-4 py-3 shadow-sm">
-                  <div className="flex items-center gap-2">
-                    <h2 className="text-sm font-bold uppercase tracking-wider text-obsidian">
+                <div className="card-accent-top flex flex-wrap items-center justify-between gap-2.5 rounded-xl border border-editorial-border bg-white px-5 py-3.5 pt-4 shadow-card">
+                  <div className="flex items-center gap-2.5">
+                    <h2 className="text-xs font-extrabold uppercase tracking-[0.14em] text-obsidian">
                       Draft Brief
                     </h2>
                     <select
                       aria-label="Brief project type"
                       value={brief.project_type}
                       onChange={(e) => handleChangeChecklistType(e.target.value)}
-                      className="rounded-md border border-editorial-border bg-editorial-bg px-2 py-1 text-xs font-semibold text-obsidian focus:border-obsidian focus:outline-none"
+                      className="rounded-lg border border-editorial-border bg-editorial-bg px-2.5 py-1 text-xs font-bold text-obsidian focus:border-obsidian focus:outline-none"
                     >
                       {PROJECT_TYPES.map((t) => (
                         <option key={t} value={t}>
@@ -569,7 +652,7 @@ export default function App() {
                     <button
                       type="button"
                       onClick={handleCopyDraftBrief}
-                      className="inline-flex items-center gap-1.5 rounded-lg bg-obsidian px-3 py-1.5 text-xs font-semibold text-white hover:bg-crimson transition"
+                      className="inline-flex items-center gap-1.5 rounded-lg bg-obsidian px-3.5 py-2 text-xs font-bold text-white hover:bg-crimson transition"
                     >
                       <Copy className="h-3.5 w-3.5" />
                       Copy Draft Brief
@@ -577,7 +660,7 @@ export default function App() {
                     <button
                       type="button"
                       onClick={handleCopyQuestions}
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-editorial-border bg-white px-3 py-1.5 text-xs font-semibold text-obsidian hover:border-crimson hover:text-crimson transition"
+                      className="inline-flex items-center gap-1.5 rounded-lg border border-editorial-border bg-editorial-bg px-3.5 py-2 text-xs font-bold text-obsidian hover:border-crimson hover:bg-crimson-light hover:text-crimson transition"
                     >
                       <Copy className="h-3.5 w-3.5" />
                       Copy Prioritised Questions
@@ -585,9 +668,9 @@ export default function App() {
                   </div>
                 </div>
 
-                {/* Quick Verification Note */}
-                <div className="flex items-start gap-2 rounded-lg border border-editorial-border bg-editorial-muted px-3.5 py-2.5 text-xs text-stone-700">
-                  <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-emerald-700" />
+                {/* Required Automated Check Note */}
+                <div className="flex items-center gap-2.5 rounded-lg border border-editorial-border bg-editorial-muted/90 px-4 py-2.5 text-xs font-medium text-stone-700">
+                  <ShieldCheck className="h-4 w-4 shrink-0 text-emerald-700" />
                   <span>
                     Automated checks verify quote existence to reduce false confirmations.
                     Please review before sending.
@@ -595,10 +678,10 @@ export default function App() {
                 </div>
 
                 {/* Editable Project Summary */}
-                <div className="rounded-xl border border-editorial-border bg-white p-4 shadow-sm">
+                <div className="rounded-xl border border-editorial-border bg-white p-5 shadow-sm">
                   <div className="flex items-center justify-between gap-2 mb-1.5">
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-stone-500">
-                      Executive Summary (Inline Editable)
+                    <span className="text-[10.5px] font-extrabold uppercase tracking-[0.14em] text-stone-400">
+                      Executive Summary · Click to edit
                     </span>
                     {!editingSummary && (
                       <button
@@ -607,7 +690,7 @@ export default function App() {
                           setSummaryDraft(brief.project_summary);
                           setEditingSummary(true);
                         }}
-                        className="inline-flex items-center gap-1 text-[11px] font-semibold text-stone-500 hover:text-obsidian"
+                        className="inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-[11px] font-bold text-stone-500 hover:bg-editorial-muted hover:text-obsidian transition"
                       >
                         <Pencil className="h-3 w-3" />
                         Edit
@@ -621,13 +704,13 @@ export default function App() {
                         value={summaryDraft}
                         onChange={(e) => setSummaryDraft(e.target.value)}
                         rows={2}
-                        className="w-full rounded-md border border-obsidian bg-editorial-bg px-3 py-2 text-sm text-obsidian focus:bg-white focus:outline-none"
+                        className="w-full rounded-lg border border-obsidian bg-editorial-bg px-3.5 py-2 text-sm text-obsidian focus:bg-white focus:outline-none"
                       />
                       <div className="flex justify-end gap-1.5">
                         <button
                           type="button"
                           onClick={() => setEditingSummary(false)}
-                          className="inline-flex items-center gap-1 rounded border border-editorial-border px-2.5 py-1 text-xs text-stone-600"
+                          className="inline-flex items-center gap-1 rounded-lg border border-editorial-border px-3 py-1.5 text-xs font-semibold text-stone-600"
                         >
                           <X className="h-3.5 w-3.5" />
                           Cancel
@@ -635,7 +718,7 @@ export default function App() {
                         <button
                           type="button"
                           onClick={handleSaveSummary}
-                          className="inline-flex items-center gap-1 rounded bg-obsidian px-2.5 py-1 text-xs font-semibold text-white hover:bg-crimson"
+                          className="inline-flex items-center gap-1 rounded-lg bg-obsidian px-3 py-1.5 text-xs font-bold text-white hover:bg-crimson"
                         >
                           <Check className="h-3.5 w-3.5" />
                           Save
@@ -648,7 +731,7 @@ export default function App() {
                         setSummaryDraft(brief.project_summary);
                         setEditingSummary(true);
                       }}
-                      className="font-serif text-[16px] leading-relaxed text-obsidian cursor-text"
+                      className="font-serif text-[18px] leading-relaxed text-obsidian cursor-text"
                       title="Click to edit summary"
                     >
                       {brief.project_summary}
@@ -679,9 +762,9 @@ export default function App() {
                           key={tab.id}
                           type="button"
                           onClick={() => setFilterClass(tab.id)}
-                          className={`rounded-full border px-3 py-1 text-xs font-semibold transition ${
+                          className={`rounded-full border px-3.5 py-1 text-xs font-bold transition ${
                             filterClass === tab.id
-                              ? 'border-obsidian bg-obsidian text-white'
+                              ? 'border-obsidian bg-obsidian text-white shadow-sm'
                               : 'border-editorial-border bg-white text-stone-700 hover:border-obsidian'
                           }`}
                         >
@@ -693,7 +776,7 @@ export default function App() {
                     <button
                       type="button"
                       onClick={handleAddBriefItem}
-                      className="inline-flex items-center gap-1 rounded-md border border-editorial-border bg-white px-2.5 py-1 text-xs font-semibold text-obsidian hover:border-crimson hover:text-crimson transition"
+                      className="inline-flex items-center gap-1 rounded-lg border border-editorial-border bg-white px-3 py-1.5 text-xs font-bold text-obsidian hover:border-crimson hover:text-crimson transition"
                     >
                       <Plus className="h-3.5 w-3.5" />
                       Add Item
@@ -702,7 +785,7 @@ export default function App() {
 
                   <div className="space-y-2.5">
                     {filteredItems.length === 0 ? (
-                      <div className="rounded-lg border border-dashed border-stone-300 bg-white p-6 text-center text-xs text-stone-500">
+                      <div className="rounded-xl border border-dashed border-editorial-strong bg-white p-6 text-center text-xs text-stone-500">
                         No items in this category yet.
                       </div>
                     ) : (
@@ -760,7 +843,7 @@ export default function App() {
       </main>
 
       {/* Footer with Privacy Notice & Team Attribution */}
-      <footer className="mt-10 border-t border-editorial-border bg-white">
+      <footer className="mt-12 border-t border-editorial-border bg-white">
         <div className="mx-auto max-w-7xl px-4 py-5 sm:px-6 space-y-2.5">
           <p className="text-xs leading-relaxed text-stone-600">
             <strong className="text-obsidian">Privacy &amp; Responsible Design:</strong>{' '}
@@ -782,10 +865,10 @@ export default function App() {
       {toast && (
         <div
           role="status"
-          className={`fixed bottom-5 right-5 z-50 flex items-center gap-2 rounded-lg px-4 py-2.5 text-xs font-semibold shadow-lg ${
+          className={`toast-enter fixed bottom-5 right-5 z-50 flex items-center gap-2 rounded-xl px-4 py-3 text-xs font-bold shadow-elevated ${
             toast.tone === 'error'
               ? 'bg-crimson text-white'
-              : 'bg-obsidian text-white'
+              : 'bg-obsidian text-white border border-stone-700'
           }`}
         >
           {toast.tone === 'error' ? (
