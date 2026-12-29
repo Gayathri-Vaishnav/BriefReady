@@ -414,22 +414,87 @@ export default function App() {
     : [];
 
   const workflowStages = [
-    { n: 1, title: 'Submit Idea', status: brief ? 'Done' : 'In Progress' },
-    { n: 2, title: 'Understand Requirements', status: brief ? 'Done' : 'Not Started' },
-    { n: 3, title: 'Review Requirements', status: brief ? 'In Progress' : 'Not Started' },
+    { n: 1, title: 'Submit Idea', status: brief ? 'Done' : 'Waiting for input' },
+    { n: 2, title: 'Understand Requirements', status: brief ? 'Done' : 'Automatic' },
+    { n: 3, title: 'Review Requirements', status: brief ? 'Done' : 'Automatic' },
     {
       n: 4,
       title: 'Answer Questions',
-      status: lastUpdates.length > 0 ? 'Done' : brief ? 'In Progress' : 'Not Started',
+      status: lastUpdates.length > 0 ? 'Done' : brief ? 'Ready' : 'Choice-based',
     },
     {
       n: 5,
       title: 'Refine Project Plan',
-      status: brief?.contradictions?.length > 0 ? 'In Progress' : lastUpdates.length > 0 ? 'Done' : 'Not Started',
+      status: brief?.contradictions?.length > 0 ? 'Review conflicts' : lastUpdates.length > 0 ? 'Done' : brief ? 'Ready' : 'Conflict guard',
     },
-    { n: 6, title: 'Get Project Brief', status: brief ? 'Ready' : 'Not Started' },
-    { n: 7, title: 'Share With Developers', status: brief ? 'Ready' : 'Not Started' },
+    { n: 6, title: 'Get Project Brief', status: brief ? 'Ready' : 'Verified brief' },
+    { n: 7, title: 'Share With Developers', status: brief ? 'Ready to copy' : 'One-click copy' },
   ];
+
+  function renderWorkflowStrip() {
+    return (
+      <section className="space-y-3">
+        <div className="flex flex-wrap items-end justify-between gap-2">
+          <div>
+            <h2 className="text-lg font-bold tracking-tight text-navy-dark">
+              How BriefReady Works
+            </h2>
+            <p className="text-xs text-slate-500">
+              {brief
+                ? 'Live progress for your current brief — all 7 stages are active.'
+                : 'Paste a client request above (or click Load Sample Request) to run all 7 stages live.'}
+            </p>
+          </div>
+          <span className="rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-[11px] font-semibold text-emerald-700">
+            All 7 stages built &amp; live
+          </span>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2">
+          {workflowStages.map((stage, idx) => {
+            const isDone = stage.status === 'Done';
+            const isReady = stage.status === 'Ready' || stage.status === 'Ready to copy';
+            const isActive = stage.status === 'Waiting for input' || stage.status === 'Review conflicts';
+            return (
+              <React.Fragment key={stage.n}>
+                <div
+                  className={`rounded-xl border px-3.5 py-2 transition ${
+                    isDone
+                      ? 'border-emerald-200 bg-emerald-50'
+                      : isActive
+                        ? 'border-brand bg-brand-soft shadow-sm'
+                        : isReady
+                          ? 'border-brand-border bg-white'
+                          : 'border-surface-border bg-white'
+                  }`}
+                >
+                  <div className="text-xs font-bold text-navy-dark whitespace-nowrap">
+                    {stage.n}. {stage.title}
+                  </div>
+                  <div
+                    className={`mt-0.5 text-[11px] font-medium ${
+                      isDone
+                        ? 'text-emerald-700'
+                        : isActive
+                          ? 'text-brand'
+                          : isReady
+                            ? 'text-brand'
+                            : 'text-slate-400'
+                    }`}
+                  >
+                    {stage.status}
+                  </div>
+                </div>
+                {idx < workflowStages.length - 1 && (
+                  <ArrowRight className="h-3.5 w-3.5 text-brand-muted shrink-0" />
+                )}
+              </React.Fragment>
+            );
+          })}
+        </div>
+      </section>
+    );
+  }
 
   const overviewRows = [
     { label: 'Project overview', status: brief ? 'Ready' : 'Pending', desc: brief ? `${brief.project_type} brief verified` : 'Awaiting project description' },
@@ -600,48 +665,8 @@ export default function App() {
               error={error}
             />
 
-            {/* How BriefReady Works 7-Step Flow (matching screenshot 2) */}
-            <section className="space-y-4">
-              <div>
-                <h2 className="text-xl font-bold tracking-tight text-navy-dark">
-                  How BriefReady Works
-                </h2>
-                <p className="text-sm text-slate-500">
-                  From vague project ideas to clear, development-ready specifications.
-                </p>
-              </div>
-
-              <div className="flex flex-wrap items-center gap-2">
-                {workflowStages.map((stage, idx) => {
-                  const isActive = stage.status === 'In Progress';
-                  return (
-                    <React.Fragment key={stage.n}>
-                      <div
-                        className={`rounded-xl border px-4 py-2.5 transition ${
-                          isActive
-                            ? 'border-brand bg-brand-soft shadow-sm'
-                            : 'border-surface-border bg-white'
-                        }`}
-                      >
-                        <div className="text-xs font-bold text-navy-dark whitespace-nowrap">
-                          {stage.n}. {stage.title}
-                        </div>
-                        <div
-                          className={`mt-0.5 text-[11px] font-medium ${
-                            isActive ? 'text-brand' : 'text-slate-400'
-                          }`}
-                        >
-                          {stage.status}
-                        </div>
-                      </div>
-                      {idx < workflowStages.length - 1 && (
-                        <ArrowRight className="h-4 w-4 text-brand-muted shrink-0" />
-                      )}
-                    </React.Fragment>
-                  );
-                })}
-              </div>
-            </section>
+            {/* How BriefReady Works 7-Step Flow */}
+            {renderWorkflowStrip()}
 
             {/* 2-Column Project Brief Structure Card (matching screenshot 3) */}
             <section className="rounded-2xl border border-brand-border bg-white p-6 shadow-card space-y-5">
@@ -687,7 +712,9 @@ export default function App() {
             </section>
           </>
         ) : (
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+          <div className="space-y-6">
+            {renderWorkflowStrip()}
+            <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
             {/* LEFT PANE — Locked Source View */}
             <div className="lg:col-span-5">
               <SourcePane
@@ -907,6 +934,7 @@ export default function App() {
                 onAddItem={handleAddChecklistItem}
                 onDeleteItem={handleDeleteChecklistItem}
               />
+            </div>
             </div>
           </div>
         )}
