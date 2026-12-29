@@ -32,7 +32,7 @@ flowchart LR
     RP --> FE
 ```
 
-```
+```mermaid
 flowchart LR
     A["User / Judge Browser<br/>(No Login Required)"]
     B["React + Vite + Tailwind<br/>(Dual-Pane Editorial UI)"]
@@ -40,20 +40,16 @@ flowchart LR
     D["Extractor Engine<br/>(OpenAI / Gemini JSON Mode<br/>+ XML Prompt-Injection Guard)"]
     E["Deterministic Rule-Based<br/>Fallback Extractor"]
     F["Deterministic Evidence Gate<br/>(verifier.py)"]
-    G["Verified Draft Brief<br/><br/>• Confirmed (exact quote)<br/>• Unclear / Tentative<br/>• Missing (To be confirmed)<br/>• A/B/C Questions<br/>• Checklist"]
-
+    G["Verified Draft Brief<br/>Confirmed (exact quote)<br/>Unclear / Tentative<br/>Missing (To be confirmed)<br/>A/B/C Questions<br/>Checklist"]
     H["Client Reply Loop &<br/>Contradiction Detector<br/>(reply_parser.py)"]
 
     A --> B
-
     B -->|"POST /api/analyze"| C
     C --> D
     C -.->|"No key / Rate limit"| E
-
     D --> F
     E --> F
     F --> G
-
     B -->|"POST /api/apply-reply"| H
     H -->|"Updated draft / contradictions"| B
 
@@ -65,7 +61,6 @@ flowchart LR
     style F fill:#1e293b,stroke:#22c55e,color:#fff
     style G fill:#14532d,stroke:#22c55e,color:#fff
     style H fill:#1e293b,stroke:#f59e0b,color:#fff
-
 ```
 
 API docs available at `http://127.0.0.1:8000/docs`.
