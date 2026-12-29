@@ -34,33 +34,47 @@ flowchart LR
 
 ```mermaid
 flowchart LR
-    A["User / Judge Browser<br/>(No Login Required)"]
-    B["React + Vite + Tailwind<br/>(Dual-Pane Editorial UI)"]
-    C["FastAPI Backend<br/>(Stateless, Open CORS)"]
-    D["Extractor Engine<br/>(OpenAI / Gemini JSON Mode<br/>+ XML Prompt-Injection Guard)"]
-    E["Deterministic Rule-Based<br/>Fallback Extractor"]
-    F["Deterministic Evidence Gate<br/>(verifier.py)"]
-    G["Verified Draft Brief<br/>Confirmed (exact quote)<br/>Unclear / Tentative<br/>Missing (To be confirmed)<br/>A/B/C Questions<br/>Checklist"]
-    H["Client Reply Loop &<br/>Contradiction Detector<br/>(reply_parser.py)"]
 
-    A --> B
-    B -->|"POST /api/analyze"| C
-    C --> D
-    C -.->|"No key / Rate limit"| E
-    D --> F
-    E --> F
-    F --> G
-    B -->|"POST /api/apply-reply"| H
-    H -->|"Updated draft / contradictions"| B
+    subgraph LEFT["LEFT PANE: LOCKED SOURCE VIEW"]
+        direction TB
+        A["Raw Paste + 3 Sample Buttons"]
+        B["🟢 Green: Confirmed Quote"]
+        C["🟠 Amber: Unclear / Tentative"]
+        D["Dashed Crimson: Negation"]
 
-    style A fill:#1e293b,stroke:#94a3b8,color:#fff
-    style B fill:#1e293b,stroke:#60a5fa,color:#fff
-    style C fill:#1e293b,stroke:#60a5fa,color:#fff
-    style D fill:#1e293b,stroke:#a78bfa,color:#fff
-    style E fill:#1e293b,stroke:#f59e0b,color:#fff
-    style F fill:#1e293b,stroke:#22c55e,color:#fff
-    style G fill:#14532d,stroke:#22c55e,color:#fff
-    style H fill:#1e293b,stroke:#f59e0b,color:#fff
+        A --> B
+        A --> C
+        A --> D
+    end
+
+    SYNC["Interactive<br/>Highlight Sync"]
+
+    subgraph RIGHT["RIGHT PANE: DRAFT BRIEF"]
+        direction TB
+        E["Confirmed / Unclear / Missing"]
+        F["Inline Edit Every Field / Item"]
+        G["Which Did You Mean?<br/>A / B / C"]
+        H["Paste Client Reply<br/>+ Contradictions"]
+        I["Deliverables Checklist<br/>+ Copy Buttons"]
+
+        E --> F
+        F --> G
+        G --> H
+        H --> I
+    end
+
+    B <-->|"Quote Sync"| SYNC
+    C <-->|"Uncertainty Sync"| SYNC
+    D <-->|"Negation Sync"| SYNC
+    SYNC <-->|"Live Highlight Updates"| E
+
+    style LEFT fill:#172554,stroke:#60a5fa,color:#ffffff
+    style RIGHT fill:#172554,stroke:#60a5fa,color:#ffffff
+    style SYNC fill:#312e81,stroke:#a78bfa,color:#ffffff
+    style B fill:#14532d,stroke:#22c55e,color:#ffffff
+    style C fill:#78350f,stroke:#f59e0b,color:#ffffff
+    style D fill:#450a0a,stroke:#dc2626,stroke-dasharray:5 5,color:#ffffff
+    style I fill:#14532d,stroke:#22c55e,color:#ffffff
 ```
 
 API docs available at `http://127.0.0.1:8000/docs`.
