@@ -33,14 +33,38 @@ flowchart LR
 ```
 
 ```
-[Left Pane: Locked Source View]   <-- interactive highlight sync -->   [Right Pane: Draft Brief]
-  • Raw paste + 3 sample buttons                                       • Confirmed / Unclear / Missing
-  • Green = Confirmed quote                                            • Inline edit every field/item
-  • Amber = Unclear / tentative                                        • "Which did you mean?" (A/B/C)
-  • Dashed crimson = Negation                                          • Paste Client Reply + Contradictions
-                                                                       • Deliverables Checklist + Copy buttons
-```
+flowchart LR
+    A["User / Judge Browser<br/>(No Login Required)"]
+    B["React + Vite + Tailwind<br/>(Dual-Pane Editorial UI)"]
+    C["FastAPI Backend<br/>(Stateless, Open CORS)"]
+    D["Extractor Engine<br/>(OpenAI / Gemini JSON Mode<br/>+ XML Prompt-Injection Guard)"]
+    E["Deterministic Rule-Based<br/>Fallback Extractor"]
+    F["Deterministic Evidence Gate<br/>(verifier.py)"]
+    G["Verified Draft Brief<br/><br/>• Confirmed (exact quote)<br/>• Unclear / Tentative<br/>• Missing (To be confirmed)<br/>• A/B/C Questions<br/>• Checklist"]
 
+    H["Client Reply Loop &<br/>Contradiction Detector<br/>(reply_parser.py)"]
+
+    A --> B
+
+    B -->|"POST /api/analyze"| C
+    C --> D
+    C -.->|"No key / Rate limit"| E
+
+    D --> F
+    E --> F
+    F --> G
+
+    B -->|"POST /api/apply-reply"| H
+    H -->|"Updated draft / contradictions"| B
+
+    style A fill:#1e293b,stroke:#94a3b8,color:#fff
+    style B fill:#1e293b,stroke:#60a5fa,color:#fff
+    style C fill:#1e293b,stroke:#60a5fa,color:#fff
+    style D fill:#1e293b,stroke:#a78bfa,color:#fff
+    style E fill:#1e293b,stroke:#f59e0b,color:#fff
+    style F fill:#1e293b,stroke:#22c55e,color:#fff
+    style G fill:#14532d,stroke:#22c55e,color:#fff
+    style H fill:#1e293b,stroke:#f59e0b,color:#fff
 ---
 
 ## Completed Features
