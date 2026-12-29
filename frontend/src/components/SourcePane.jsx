@@ -243,10 +243,7 @@ export default function SourcePane({
                       Verifying Evidence…
                     </>
                   ) : (
-                    <>
-                      <ShieldCheck className="h-4 w-4" />
-                      Analyze Request
-                    </>
+                    'Analyze Request'
                   )}
                 </button>
               </div>
