@@ -32,7 +32,7 @@ flowchart LR
     RP --> FE
 ```
 
-```
+```mermaid
 [Left Pane: Locked Source View]   <-- interactive highlight sync -->   [Right Pane: Draft Brief]
   • Raw paste + 3 sample buttons                                       • Confirmed / Unclear / Missing
   • Green = Confirmed quote                                            • Inline edit every field/item
