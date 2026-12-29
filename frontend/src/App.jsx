@@ -458,7 +458,7 @@ export default function App() {
             return (
               <React.Fragment key={stage.n}>
                 <div
-                  className={`rounded-xl border px-3.5 py-2 transition ${
+                  className={`rounded-xl border px-3.5 py-2.5 transition ${
                     isDone
                       ? 'border-emerald-200 bg-emerald-50'
                       : isActive
@@ -468,21 +468,12 @@ export default function App() {
                           : 'border-surface-border bg-white'
                   }`}
                 >
-                  <div className="text-xs font-bold text-navy-dark whitespace-nowrap">
-                    {stage.n}. {stage.title}
-                  </div>
                   <div
-                    className={`mt-0.5 text-[11px] font-medium ${
-                      isDone
-                        ? 'text-emerald-700'
-                        : isActive
-                          ? 'text-brand'
-                          : isReady
-                            ? 'text-brand'
-                            : 'text-slate-400'
+                    className={`text-xs font-bold whitespace-nowrap ${
+                      isDone ? 'text-emerald-800' : isActive ? 'text-brand' : 'text-navy-dark'
                     }`}
                   >
-                    {stage.status}
+                    {stage.n}. {stage.title}
                   </div>
                 </div>
                 {idx < workflowStages.length - 1 && (
