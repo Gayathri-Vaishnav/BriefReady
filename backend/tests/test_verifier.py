@@ -150,3 +150,10 @@ def test_detect_contradictions_scope_removal():
     ]
     flags = detect_contradictions(source, "actually no payment gateway or checkout", items)
     assert isinstance(flags, list)
+
+
+def test_declining_tentative_item_is_not_contradiction():
+    source = "Need a simple mobile app ASAP, maybe a blog later"
+    brief = asyncio.run(analyze_request(source, force_fallback=True))
+    result = apply_client_reply("1A, 2B, actually skip the blog completely for now", brief)
+    assert len(result.new_contradictions) == 0

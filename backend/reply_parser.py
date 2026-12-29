@@ -26,7 +26,7 @@ from schemas import (
     ContradictionFlag,
     EvidenceRecord,
 )
-from verifier import compute_stats, detect_negation
+from verifier import compute_stats, detect_negation, detect_tentative
 
 
 def _short_id(prefix: str = "ctr") -> str:
@@ -109,7 +109,7 @@ def detect_contradictions(
                 if pat.search(sc):
                     if detect_negation(sc):
                         orig_neg_quote = sc
-                    else:
+                    elif not detect_tentative(sc):
                         orig_pos_quote = sc
                     break
 
