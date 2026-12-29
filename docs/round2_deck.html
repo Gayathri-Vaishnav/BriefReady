@@ -1,0 +1,1021 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>BriefReady — Round 2: The Build | Team AI Troops</title>
+  <style>
+    @page {
+      size: 13.333in 7.5in;
+      margin: 0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Inter, system-ui, -apple-system, sans-serif;
+      color: #0d1117;
+      background: #ffffff;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .slide {
+      width: 13.333in;
+      height: 7.5in;
+      padding: 0.6in 0.7in 0.55in;
+      position: relative;
+      overflow: hidden;
+      page-break-after: always;
+      background: #f6f5f2;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .slide:last-child {
+      page-break-after: auto;
+    }
+
+    .slide-dark {
+      background-color: #0d1117;
+      background-image:
+        linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 36px 36px;
+      color: #ffffff;
+    }
+
+    .top-bar {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 5px;
+      background: #e11d48;
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #e11d48;
+      margin-bottom: 10px;
+    }
+
+    h1.cover-title {
+      font-size: 86px;
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      line-height: 1;
+      color: #ffffff;
+      margin-top: 8px;
+    }
+
+    .cover-sub {
+      font-size: 22px;
+      color: #d6d3d1;
+      font-weight: 500;
+      margin-top: 18px;
+      max-width: 900px;
+    }
+
+    h2.slide-title {
+      font-size: 38px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.1;
+      color: #0d1117;
+      margin-bottom: 18px;
+    }
+
+    .banner-pink {
+      background: #ffe4e6;
+      border-left: 4px solid #e11d48;
+      padding: 14px 20px;
+      font-size: 15.5px;
+      font-weight: 600;
+      color: #0d1117;
+      border-radius: 4px;
+    }
+
+    .card {
+      background: #ffffff;
+      border: 1px solid #e2dfd9;
+      border-top: 4px solid #e11d48;
+      padding: 20px 22px;
+      border-radius: 6px;
+    }
+
+    .card-neutral {
+      background: #ffffff;
+      border: 1px solid #e2dfd9;
+      padding: 18px 20px;
+      border-radius: 6px;
+    }
+
+    .card-dark {
+      background: #161b22;
+      border: 1px solid #2b313b;
+      border-top: 4px solid #e11d48;
+      padding: 20px 22px;
+      border-radius: 6px;
+      color: #ffffff;
+    }
+
+    .card h3 {
+      font-size: 17px;
+      font-weight: 800;
+      color: #0d1117;
+      margin-bottom: 8px;
+    }
+
+    .card p, .card-neutral p {
+      font-size: 14px;
+      line-height: 1.5;
+      color: #374151;
+    }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+
+    .kpi-num {
+      font-size: 56px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: #be123c;
+      line-height: 1;
+      margin-bottom: 10px;
+    }
+
+    .kpi-num-sm {
+      font-size: 40px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: #be123c;
+      line-height: 1;
+    }
+
+    .kpi-num-green {
+      color: #047857;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #ffffff;
+      border: 1px solid #e2dfd9;
+      font-size: 13.5px;
+    }
+
+    th {
+      background: #0d1117;
+      color: #ffffff;
+      text-align: left;
+      padding: 11px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    td {
+      padding: 10px 14px;
+      border-bottom: 1px solid #e5e2dc;
+      color: #1f2937;
+      vertical-align: top;
+      line-height: 1.42;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 99px;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .badge-green { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
+    .badge-amber { background: #fffbeb; color: #92400e; border: 1px solid #fcd34d; }
+    .badge-red { background: #fff1f2; color: #be123c; border: 1px solid #fecdd3; }
+    .badge-dark { background: #0d1117; color: #ffffff; }
+
+    .mono {
+      font-family: Consolas, 'Cascadia Mono', 'JetBrains Mono', monospace;
+      font-size: 12.5px;
+    }
+
+    .flow-arrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      font-weight: 800;
+      color: #e11d48;
+    }
+
+    .flow-row {
+      display: grid;
+      grid-template-columns: 1fr 28px 1fr 28px 1fr 28px 1fr;
+      align-items: stretch;
+    }
+
+    ul.clean-list {
+      list-style: none;
+      padding: 0;
+    }
+
+    ul.clean-list li {
+      position: relative;
+      padding-left: 16px;
+      font-size: 14px;
+      line-height: 1.55;
+      color: #1f2937;
+      margin-bottom: 6px;
+    }
+
+    ul.clean-list li::before {
+      content: '▪';
+      color: #e11d48;
+      position: absolute;
+      left: 0;
+      font-weight: 800;
+    }
+
+    .footer-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      color: #6b7280;
+      border-top: 1px solid #dcd8d0;
+      padding-top: 10px;
+      margin-top: 14px;
+    }
+
+    .slide-dark .footer-line {
+      border-top-color: #272e3a;
+      color: #9ca3af;
+    }
+
+    .pill-url {
+      display: inline-block;
+      background: #161b22;
+      border: 1px solid #30363d;
+      color: #fda4af;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-family: Consolas, monospace;
+      font-size: 12px;
+      margin-top: 18px;
+    }
+
+    .num-center {
+      text-align: center;
+      font-family: Consolas, monospace;
+      font-weight: 700;
+    }
+
+    .slide-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 16px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SLIDE 1: COVER -->
+  <section class="slide slide-dark">
+    <div class="top-bar"></div>
+    <div style="margin-top: 40px;">
+      <div class="eyebrow" style="font-size: 13px; color: #fb7185;">ROUND 2 · THE BUILD · TEAM AI TROOPS</div>
+      <h1 class="cover-title">BriefReady</h1>
+      <p class="cover-sub">Turn a vague client message into an evidence-backed project brief — verified, zero-login, and deployed end-to-end.</p>
+      <div class="pill-url">github.com/Gayathri-Vaishnav/BriefReady</div>
+    </div>
+
+    <div>
+      <div class="grid-2" style="gap: 24px; margin-bottom: 22px;">
+        <div class="card" style="padding: 22px 26px;">
+          <h3 style="font-size: 20px; margin-bottom: 6px;">Gayathri Vaishnav</h3>
+          <p style="font-size: 13.5px; color: #374151; font-weight: 600;">CB.SC.U4AIE24337 · Team Lead, Backend &amp; Frontend</p>
+          <p style="font-size: 13px; color: #6b7280; margin-top: 3px;">gayathripv031@gmail.com</p>
+        </div>
+        <div class="card" style="padding: 22px 26px;">
+          <h3 style="font-size: 20px; margin-bottom: 6px;">Prakhar Goyal</h3>
+          <p style="font-size: 13.5px; color: #374151; font-weight: 600;">CB.SC.U4AIE24366 · AI Extraction &amp; Benchmark Lead</p>
+          <p style="font-size: 13px; color: #6b7280; margin-top: 3px;">Shared: Frontend, UX &amp; Interviews</p>
+        </div>
+      </div>
+      <div class="footer-line">
+        <span>Amrita Vishwa Vidyapeetham, Coimbatore · B.Tech CSE (AI)</span>
+        <span>HackTheFuture Round 2 · Slide 1 / 13</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 2: THE PROBLEM -->
+  <section class="slide">
+    <div class="top-bar"></div>
+    <div>
+      <div class="eyebrow">Problem Recap</div>
+      <h2 class="slide-title">The problem: vague requests become rework</h2>
+    </div>
+    <div class="slide-content">
+      <div class="banner-pink" style="font-size: 17px;">
+        “Build a modern website quickly, no login needed.”
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <h3>What is vague</h3>
+          <p>“Modern” and “quickly” can each mean several completely different deliverables and timelines.</p>
+        </div>
+        <div class="card">
+          <h3>What is missing</h3>
+          <p>Page count, features, content owner, deadline, budget &amp; revisions, and definition of done.</p>
+        </div>
+        <div class="card">
+          <h3>What it causes</h3>
+          <p>Silent assumptions, mismatched expectations, unpaid revisions, scope creep, and launch delays.</p>
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <h3>For the builder</h3>
+          <p>Hours spent on work that must be redone, plus awkward disputes over what was originally agreed.</p>
+        </div>
+        <div class="card">
+          <h3>For the client</h3>
+          <p>A result that does not match what they pictured, delivered later than expected.</p>
+        </div>
+        <div class="card">
+          <h3>The gap</h3>
+          <p>No fast way to separate what was stated verbatim, what is vague, and what was never mentioned.</p>
+        </div>
+      </div>
+    </div>
+    <div class="footer-line">
+      <span>BriefReady · Team AI Troops</span>
+      <span>Slide 2 / 13</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 3: EVIDENCE & RESEARCH STATUS -->
+  <section class="slide">
+    <div class="top-bar"></div>
+    <div>
+      <div class="eyebrow">Why It Matters</div>
+      <h2 class="slide-title">Evidence that the problem is real</h2>
+    </div>
+    <div class="slide-content">
+      <div class="grid-2">
+        <div class="card" style="padding: 26px 28px;">
+          <div class="kpi-num">47%</div>
+          <p style="font-size: 16px; color: #111827; font-weight: 500;">of unsuccessful projects missed their goals because of inaccurate requirements management.</p>
+          <p style="font-size: 12px; color: #6b7280; margin-top: 10px;">PMI, Pulse of the Profession, 2014 (organisational projects)</p>
+        </div>
+        <div class="card" style="padding: 26px 28px;">
+          <div class="kpi-num">39%</div>
+          <p style="font-size: 16px; color: #111827; font-weight: 500;">of surveyed cultural freelancers in England had been asked to do more than they were paid for, or work outside agreed terms, in the past year.</p>
+          <p style="font-size: 12px; color: #6b7280; margin-top: 10px;">Cultural Freelancers Study 2024, University of Essex / Arts Council England</p>
+        </div>
+      </div>
+
+      <div class="banner-pink">
+        Honest Round 2 Status: The working app and 20-request benchmark are built and verified. Structured interviews with 5–8 freelancers and clients are scheduled as part of Round 3 — no fabricated interview findings are claimed.
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <h3>Why it happens</h3>
+          <p>Client requests arrive in WhatsApp chats or short emails, not structured specifications.</p>
+        </div>
+        <div class="card">
+          <h3>Why plain AI adds risk</h3>
+          <p>An unverified LLM prompt fills missing gaps with plausible guesses that read like confirmed facts.</p>
+        </div>
+        <div class="card">
+          <h3>Our Round 2 answer</h3>
+          <p>Every confirmed claim must pass a deterministic Python substring, negation &amp; tentative gate.</p>
+        </div>
+      </div>
+    </div>
+    <div class="footer-line">
+      <span>BriefReady · Team AI Troops</span>
+      <span>Slide 3 / 13</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 4: USERS, NEEDS & SETTING -->
+  <section class="slide">
+    <div class="top-bar"></div>
+    <div>
+      <div class="eyebrow">Target Users</div>
+      <h2 class="slide-title">Users, needs and real-world setting</h2>
+    </div>
+    <div class="slide-content">
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 28%;">User</th>
+            <th style="width: 30%;">Core Need</th>
+            <th style="width: 42%;">Where BriefReady Runs</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Solo freelancers</strong><br/><span style="color:#6b7280; font-size:12px;">Web, app, design, content</span></td>
+            <td>Written clarity &amp; exclusions before quoting or coding</td>
+            <td>Client sends a short chat/email; paste it directly into BriefReady in under 60 seconds</td>
+          </tr>
+          <tr>
+            <td><strong>Small agencies &amp; student teams (2–10)</strong></td>
+            <td>One shared, checkable scope brief before kickoff</td>
+            <td>Paste request, review highlights, export checklist &amp; prioritised A/B/C questions</td>
+          </tr>
+          <tr>
+            <td><strong>Non-technical clients</strong><br/><span style="color:#6b7280; font-size:12px;">Indirect users</span></td>
+            <td>Easy questions they can answer in one line</td>
+            <td>Reply “1B, 2A” in their usual email or WhatsApp; no client account needed</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="grid-3">
+        <div class="card">
+          <h3>Today</h3>
+          <p>Scoping lives in scattered messages, silent assumptions, and memory.</p>
+        </div>
+        <div class="card">
+          <h3>With BriefReady (Live)</h3>
+          <p>One verified brief with verbatim quotes, A/B/C questions, saved reply evidence, and conflict alerts.</p>
+        </div>
+        <div class="card">
+          <h3>Zero Friction</h3>
+          <p>Works in any browser via copy-paste — no login, no database, no integrations required.</p>
+        </div>
+      </div>
+    </div>
+    <div class="footer-line">
+      <span>BriefReady · Team AI Troops</span>
+      <span>Slide 4 / 13</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 5: WHAT WE ACTUALLY SHIPPED -->
+  <section class="slide">
+    <div class="top-bar"></div>
+    <div>
+      <div class="eyebrow">Round 2 Delivery</div>
+      <h2 class="slide-title">Features shipped and working</h2>
+    </div>
+    <div class="slide-content">
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 28%;">Feature</th>
+            <th style="width: 58%;">What Works Today</th>
+            <th style="width: 14%; text-align:center;">Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Dual-Pane Highlight Sync</strong></td>
+            <td>Locked source view on the left; clicking any card highlights its exact quote (green / amber / dashed crimson) and clicking a quote jumps back to the card.</td>
+            <td style="text-align:center;"><span class="badge badge-green">Live</span></td>
+          </tr>
+          <tr>
+            <td><strong>Three-Way Classification</strong></td>
+            <td>Separates <strong>Confirmed</strong> (exact quote), <strong>Unclear</strong> (vague / tentative), and <strong>Missing</strong> (“To be confirmed”) with live clarity distribution bar.</td>
+            <td style="text-align:center;"><span class="badge badge-green">Live</span></td>
+          </tr>
+          <tr>
+            <td><strong>Deterministic Evidence Gate</strong></td>
+            <td>Python checks verbatim substring existence (downgrades hallucinations), negations, tentative phrasing, and subjective adjectives.</td>
+            <td style="text-align:center;"><span class="badge badge-green">Live</span></td>
+          </tr>
+          <tr>
+            <td><strong>“Which Did You Mean?”</strong></td>
+            <td>Generates A/B/C multiple-choice clarifications; top 4 prioritised by default, remaining tucked under a collapsible <em>More questions</em> accordion.</td>
+            <td style="text-align:center;"><span class="badge badge-green">Live</span></td>
+          </tr>
+          <tr>
+            <td><strong>Reply Loop &amp; Contradictions</strong></td>
+            <td>Parses <span class="mono">“1B, 2A, actually we do need user login”</span>, saves Question + Option + Reply, and flags reversals with 3 resolution buttons.</td>
+            <td style="text-align:center;"><span class="badge badge-green">Live</span></td>
+          </tr>
+          <tr>
+            <td><strong>Inline Editing &amp; Checklists</strong></td>
+            <td>Edit every item/summary/checklist inline; switch templates (Website, App, Design, Content); one-click Copy Draft Brief &amp; Copy Questions with toast.</td>
+            <td style="text-align:center;"><span class="badge badge-green">Live</span></td>
+          </tr>
+          <tr>
+            <td><strong>LLM + Deterministic Fallback</strong></td>
+            <td>OpenAI/Gemini JSON mode with XML <span class="mono">&lt;client_request&gt;</span> isolation; seamless rule-based fallback if no API key or rate-limited.</td>
+            <td style="text-align:center;"><span class="badge badge-green">Live</span></td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="banner-pink" style="padding: 10px 18px; font-size: 13.5px;">
+        Deliberately excluded (as planned): chatbot interface, voice input, messaging integrations, user login, and server database.
+      </div>
+    </div>
+    <div class="footer-line">
+      <span>BriefReady · Team AI Troops</span>
+      <span>Slide 5 / 13</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 6: ARCHITECTURE & WORKFLOW -->
+  <section class="slide">
+    <div class="top-bar"></div>
+    <div>
+      <div class="eyebrow">System Design</div>
+      <h2 class="slide-title">End-to-end architecture &amp; workflow</h2>
+    </div>
+    <div class="slide-content" style="flex-direction: row; align-items: stretch; gap: 22px; min-height: 0; overflow: hidden;">
+      <div class="card-neutral" style="flex: 1.25; display: flex; align-items: center; justify-content: center; padding: 10px 14px; min-height: 0;">
+        <svg viewBox="0 0 470 430" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style="max-height: 4.9in; font-family: 'Segoe UI', sans-serif;" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 0 L 10 5 L 0 10 z" fill="#e11d48" />
+            </marker>
+          </defs>
+          <!-- Step 1 -->
+          <rect x="45" y="10" width="380" height="62" rx="8" fill="#ffffff" stroke="#0d1117" stroke-width="1.5"/>
+          <text x="65" y="34" font-size="12.5" font-weight="800" fill="#0d1117">1. Client sends vague request (Raw paste / 3 samples)</text>
+          <text x="65" y="54" font-size="11.5" fill="#4b5563">“Build a modern website quickly, no login needed” · locked left pane</text>
+          <line x1="235" y1="72" x2="235" y2="95" stroke="#e11d48" stroke-width="2" marker-end="url(#arr)"/>
+
+          <!-- Step 2 -->
+          <rect x="45" y="96" width="380" height="66" rx="8" fill="#0d1117"/>
+          <text x="65" y="120" font-size="12.5" font-weight="800" fill="#ffffff">2. FastAPI Extractor (XML Prompt-Injection Guard)</text>
+          <text x="65" y="140" font-size="11" fill="#d6d3d1">OpenAI / Gemini JSON mode · automatic deterministic fallback</text>
+          <line x1="235" y1="162" x2="235" y2="185" stroke="#e11d48" stroke-width="2" marker-end="url(#arr)"/>
+
+          <!-- Step 3: Gate -->
+          <rect x="25" y="186" width="132" height="80" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+          <text x="91" y="212" text-anchor="middle" font-size="12" font-weight="800" fill="#065f46">CONFIRMED</text>
+          <text x="91" y="232" text-anchor="middle" font-size="10.5" fill="#065f46">Exact quote verified</text>
+          <text x="91" y="248" text-anchor="middle" font-size="10" fill="#047857">“no login needed” (excl.)</text>
+
+          <rect x="169" y="186" width="132" height="80" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+          <text x="235" y="212" text-anchor="middle" font-size="12" font-weight="800" fill="#92400e">UNCLEAR</text>
+          <text x="235" y="232" text-anchor="middle" font-size="10.5" fill="#92400e">Vague / tentative</text>
+          <text x="235" y="248" text-anchor="middle" font-size="10" fill="#b45309">“modern”, “quickly”</text>
+
+          <rect x="313" y="186" width="132" height="80" rx="8" fill="#fff1f2" stroke="#e11d48" stroke-width="1.5"/>
+          <text x="379" y="212" text-anchor="middle" font-size="12" font-weight="800" fill="#be123c">MISSING</text>
+          <text x="379" y="232" text-anchor="middle" font-size="10.5" fill="#be123c">Unaddressed / fake</text>
+          <text x="379" y="248" text-anchor="middle" font-size="10" fill="#e11d48">“To be confirmed”</text>
+
+          <line x1="235" y1="266" x2="235" y2="289" stroke="#e11d48" stroke-width="2" marker-end="url(#arr)"/>
+
+          <!-- Step 4 -->
+          <rect x="45" y="290" width="380" height="58" rx="8" fill="#ffffff" stroke="#e2dfd9" stroke-width="1.5"/>
+          <text x="65" y="313" font-size="12.5" font-weight="800" fill="#0d1117">3. Human Review, Checklists &amp; A/B/C Questions</text>
+          <text x="65" y="332" font-size="11" fill="#4b5563">Inline edits · top 4 prioritised questions · one-click copy</text>
+          <line x1="235" y1="348" x2="235" y2="368" stroke="#e11d48" stroke-width="2" marker-end="url(#arr)"/>
+
+          <!-- Step 5 -->
+          <rect x="45" y="369" width="380" height="54" rx="8" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.5"/>
+          <text x="65" y="392" font-size="12.5" font-weight="800" fill="#881337">4. Reply Parser &amp; Contradiction Review</text>
+          <text x="65" y="409" font-size="11" fill="#9f1239">Saves Question + Option + Reply · flags scope reversals</text>
+
+          <!-- Feedback loop arrow -->
+          <path d="M 45 396 L 12 396 L 12 226 L 24 226" fill="none" stroke="#e11d48" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arr)"/>
+        </svg>
+      </div>
+
+      <div style="flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; min-height: 0;">
+        <div class="card" style="padding: 14px 18px;">
+          <h3 style="font-size: 15.5px; margin-bottom: 4px;">Locked Source Input</h3>
+          <p style="font-size: 13px;">The verbatim client wording stays anchored on the left with interactive green/amber/crimson highlight sync.</p>
+        </div>
+        <div class="card" style="padding: 14px 18px;">
+          <h3 style="font-size: 15.5px; margin-bottom: 4px;">Zero-Hallucination Gate</h3>
+          <p style="font-size: 13px;">Fabricated quotes are automatically downgraded from Confirmed to Missing / Needs Verification in Python.</p>
+        </div>
+        <div class="card" style="padding: 14px 18px;">
+          <h3 style="font-size: 15.5px; margin-bottom: 4px;">Human-in-the-Loop</h3>
+          <p style="font-size: 13px;">Every item, summary, and checklist row is inline-editable. Nothing is ever sent to a client automatically.</p>
+        </div>
+        <div class="card" style="padding: 14px 18px;">
+          <h3 style="font-size: 15.5px; margin-bottom: 4px;">Stateless Backend</h3>
+          <p style="font-size: 13px;">4 clean endpoints (<span class="mono">/health</span>, <span class="mono">/api/analyze</span>, <span class="mono">/api/apply-reply</span>, <span class="mono">/api/checklist</span>) — zero database, open CORS.</p>
+        </div>
+      </div>
+    </div>
+    <div class="footer-line">
+      <span>BriefReady · Team AI Troops</span>
+      <span>Slide 6 / 13</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 7: SIGNATURE REPLY LOOP -->
+  <section class="slide">
+    <div class="top-bar"></div>
+    <div>
+      <div class="eyebrow">Signature Feature</div>
+      <h2 class="slide-title">“Which did you mean?” reply &amp; conflict loop</h2>
+    </div>
+    <div class="slide-content">
+      <div class="banner-pink" style="font-size: 16px;">
+        Flagged: <span class="mono">“quickly”</span> &nbsp;→&nbsp; <strong>A)</strong> Within 1 week &nbsp;&nbsp; <strong>B)</strong> Within 1 month &nbsp;&nbsp; <strong>C)</strong> Fixed target date: ________
+      </div>
+
+      <div class="flow-row">
+        <div class="card" style="padding: 24px 20px;">
+          <h3>1. Client replies “1B”</h3>
+          <p>A bare letter like “B” is never saved on its own — it cannot prove what the client agreed to later.</p>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="card" style="padding: 24px 20px;">
+          <h3>2. Store structured</h3>
+          <p>BriefReady records <strong>Original Question + Chosen Option Text + Reply Snippet</strong> together as one evidence object.</p>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="card" style="padding: 24px 20px;">
+          <h3>3. Compare &amp; detect</h3>
+          <p>Scans reply clauses against confirmed exclusions. Declining tentative ideas (e.g., “skip blog”) is <em>not</em> a false conflict.</p>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="card" style="padding: 24px 20px;">
+          <h3>4. Human decides</h3>
+          <p>Reviewer clicks <strong>Accept Reply Change</strong>, <strong>Keep Original Scope</strong>, or <strong>Mark To be confirmed</strong>.</p>
+        </div>
+      </div>
+
+      <div class="card-dark" style="padding: 18px 24px; display: flex; justify-content: space-between; align-items: center; gap: 20px;">
+        <div>
+          <div style="font-size: 11px; font-weight: 800; letter-spacing: 0.14em; color: #fb7185; text-transform: uppercase;">Live Verified Contradiction Example</div>
+          <div style="font-size: 15px; margin-top: 6px;">Original: <span class="mono" style="color: #86efac;">“no login needed”</span> &nbsp;vs.&nbsp; Reply: <span class="mono" style="color: #fda4af;">“actually we do need user login”</span> → <strong>Flagged: Authentication / Login</strong></div>
+        </div>
+        <span class="badge" style="background: #e11d48; color: #fff; padding: 6px 12px; font-size: 11px;">Conflict Caught</span>
+      </div>
+    </div>
+    <div class="footer-line">
+      <span>BriefReady · Team AI Troops</span>
+      <span>Slide 7 / 13</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 8: BENCHMARK RESULTS -->
+  <section class="slide">
+    <div class="top-bar"></div>
+    <div>
+      <div class="eyebrow">Measured Proof · 20-Request Harness</div>
+      <h2 class="slide-title">Benchmark: 53 → 0 false confirmations</h2>
+    </div>
+    <div class="slide-content">
+      <div class="grid-3">
+        <div class="card" style="text-align: center; padding: 20px;">
+          <div class="kpi-num-sm kpi-num-green">53 → 0</div>
+          <p style="margin-top: 6px; font-weight: 700; color: #111827;">False-Confirmed Items</p>
+          <p style="font-size: 12px; color: #6b7280;">100% reduction on both splits</p>
+        </div>
+        <div class="card" style="text-align: center; padding: 20px;">
+          <div class="kpi-num-sm">17 / 17</div>
+          <p style="margin-top: 6px; font-weight: 700; color: #111827;">Negations Caught</p>
+          <p style="font-size: 12px; color: #6b7280;">Exclusions never marked required</p>
+        </div>
+        <div class="card" style="text-align: center; padding: 20px;">
+          <div class="kpi-num-sm kpi-num-green">8 / 8</div>
+          <p style="margin-top: 6px; font-weight: 700; color: #111827;">Unit Tests Passing</p>
+          <p style="font-size: 12px; color: #6b7280;">pytest (0.33s) · vite build (5.2s)</p>
+        </div>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Dataset Split</th>
+            <th style="text-align:center;">Cases</th>
+            <th style="text-align:center;">Plain LLM Baseline (No Gate)</th>
+            <th style="text-align:center;">Baseline + Evidence Gate</th>
+            <th style="text-align:center;">BriefReady Full Pipeline</th>
+            <th style="text-align:center;">Negations Caught</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="mono"><strong>tuning</strong></span></td>
+            <td class="num-center">12</td>
+            <td class="num-center" style="color:#be123c;">32</td>
+            <td class="num-center" style="color:#047857;">0</td>
+            <td class="num-center" style="color:#047857;">0</td>
+            <td class="num-center">9 / 9</td>
+          </tr>
+          <tr>
+            <td><span class="mono"><strong>held_out</strong></span></td>
+            <td class="num-center">8</td>
+            <td class="num-center" style="color:#be123c;">21</td>
+            <td class="num-center" style="color:#047857;">0</td>
+            <td class="num-center" style="color:#047857;">0</td>
+            <td class="num-center">8 / 8</td>
+          </tr>
+          <tr style="background:#f6f5f2;">
+            <td><strong>Total</strong></td>
+            <td class="num-center">20</td>
+            <td class="num-center" style="color:#be123c;">53</td>
+            <td class="num-center" style="color:#047857;">0</td>
+            <td class="num-center" style="color:#047857;">0</td>
+            <td class="num-center">17 / 17</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="banner-pink" style="font-size: 13px; padding: 11px 18px;">
+        Transparency note: Run executed via <span class="mono">python benchmark/run_eval.py</span> in offline deterministic mode against simulated unverified LLM outputs (<span class="mono">--live-llm</span> mode is built and ready for API-key evaluation in Round 3). Case T12 (“Do not include a blog”) revealed a missed negation phrasing during testing — fixed and re-verified to 17/17.
+      </div>
+    </div>
+    <div class="footer-line">
+      <span>BriefReady · Team AI Troops</span>
+      <span>Slide 8 / 13</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 9: WHAT CHANGED FROM ROUND 1 -->
+  <section class="slide">
+    <div class="top-bar"></div>
+    <div>
+      <div class="eyebrow">Iteration Log</div>
+      <h2 class="slide-title">What changed from Round 1, and why</h2>
+    </div>
+    <div class="slide-content">
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 24%;">Area</th>
+            <th style="width: 26%;">Round 1 Proposal</th>
+            <th style="width: 26%;">Round 2 Reality</th>
+            <th style="width: 24%;">Why We Changed It</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Extraction Reliability</strong></td>
+            <td>LLM JSON API only</td>
+            <td>OpenAI/Gemini JSON mode <strong>+ deterministic fallback</strong></td>
+            <td>Guarantees judging never fails if an API key is missing or rate-limited</td>
+          </tr>
+          <tr>
+            <td><strong>Highlight Sync</strong></td>
+            <td>One-way (click brief → highlight source)</td>
+            <td><strong>Bidirectional sync</strong> (quote ↔ brief card)</td>
+            <td>Faster auditing when reading long emails on the left pane</td>
+          </tr>
+          <tr>
+            <td><strong>Contradiction Logic</strong></td>
+            <td>Flag conflicts for manual review</td>
+            <td>3 resolution buttons + <strong>tentative-decline guard</strong></td>
+            <td>Audit caught Sample 2 falsely flagging “skip blog” after “maybe a blog later”</td>
+          </tr>
+          <tr>
+            <td><strong>Benchmark Design</strong></td>
+            <td>Single comparison script</td>
+            <td><strong>12 tuning / 8 held-out</strong> + dual gate ablation</td>
+            <td>Proves the Evidence Gate works independently of extraction engine</td>
+          </tr>
+          <tr>
+            <td><strong>Visual UI Theme</strong></td>
+            <td>Basic dual-pane wireframe</td>
+            <td>High-contrast <strong>Obsidian &amp; Crimson editorial UI</strong> + clarity meter</td>
+            <td>Matches deck identity; zero blue tones; faster 60-second judge comprehension</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="footer-line">
+      <span>BriefReady · Team AI Troops</span>
+      <span>Slide 9 / 13</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 10: WHAT DOES NOT WORK YET -->
+  <section class="slide">
+    <div class="top-bar"></div>
+    <div>
+      <div class="eyebrow">Honest Self-Audit</div>
+      <h2 class="slide-title">What does not work yet (known limits)</h2>
+    </div>
+    <div class="slide-content">
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 28%;">Limitation</th>
+            <th style="width: 48%;">Impact a Judge Might Notice</th>
+            <th style="width: 24%;">Status / Workaround</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Free-tier cold start</strong></td>
+            <td>Render's free backend sleeps after ~15 min idle, so the first request may take 15–30 seconds to wake up.</td>
+            <td><span class="badge badge-amber">Infra Limit</span> · hit <span class="mono">/health</span> first</td>
+          </tr>
+          <tr>
+            <td><strong>Offline fallback by default</strong></td>
+            <td>Unless <span class="mono">LLM_API_KEY</span> is configured on Render, extraction runs rule-based regexes rather than live OpenAI/Gemini reasoning.</td>
+            <td><span class="badge badge-amber">Env Config</span> · key optional</td>
+          </tr>
+          <tr>
+            <td><strong>Feature-level conflicts only</strong></td>
+            <td>Contradiction checks catch reversals on features (login, payments, blog, admin, reviews, dark mode), not conflicting numeric dates/budgets yet.</td>
+            <td><span class="badge badge-red">Round 3 #2</span></td>
+          </tr>
+          <tr>
+            <td><strong>No persistent history / PDF</strong></td>
+            <td>Refreshing the browser resets the session; no multi-turn diff or downloadable sign-off PDF exists yet.</td>
+            <td><span class="badge badge-red">Round 3 #1</span></td>
+          </tr>
+          <tr>
+            <td><strong>User interviews pending</strong></td>
+            <td>5–8 real freelancer/client interviews and timed peer usability studies are not completed yet.</td>
+            <td><span class="badge badge-red">Round 3 #3</span></td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="banner-pink" style="font-size: 13.5px;">
+        We prefer flagging every gap upfront: nothing is hidden behind mock screens, and all core Round 2 features work end-to-end without login.
+      </div>
+    </div>
+    <div class="footer-line">
+      <span>BriefReady · Team AI Troops</span>
+      <span>Slide 10 / 13</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 11: TECH STACK & RESPONSIBLE DESIGN -->
+  <section class="slide">
+    <div class="top-bar"></div>
+    <div>
+      <div class="eyebrow">Engineering &amp; Safety</div>
+      <h2 class="slide-title">Technology stack &amp; responsible design</h2>
+    </div>
+    <div class="slide-content">
+      <div class="flow-row">
+        <div class="card">
+          <h3>Browser (Vercel)</h3>
+          <p>React 18, Vite 6, Tailwind CSS, Lucide icons. Local state only; zero login.</p>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="card">
+          <h3>API (Render Docker)</h3>
+          <p>Python 3.12, FastAPI, Pydantic v2, open CORS, stateless container.</p>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="card">
+          <h3>LLM + Fallback</h3>
+          <p>OpenAI / Gemini JSON mode inside <span class="mono">&lt;client_request&gt;</span> tags + rule fallback.</p>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="card">
+          <h3>Evidence Gate</h3>
+          <p>Substring match, negation, tentative &amp; vague-term rules before UI output.</p>
+        </div>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 34%;">Risk</th>
+            <th style="width: 66%;">Implemented Safeguard</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Personal / confidential text sent to LLM</strong></td>
+            <td>Visible privacy notice in both input helper and footer instructing users to strip names, contacts &amp; secrets before pasting.</td>
+          </tr>
+          <tr>
+            <td><strong>Invented requirements (hallucinations)</strong></td>
+            <td>Case-insensitive verbatim substring check downgrades missing quotes to “Needs Verification” / “To be confirmed”.</td>
+          </tr>
+          <tr>
+            <td><strong>Prompt injection inside pasted chat</strong></td>
+            <td>Untrusted input wrapped in escaped <span class="mono">&lt;client_request&gt;</span> XML delimiters; system prompt forbids following inner instructions.</td>
+          </tr>
+          <tr>
+            <td><strong>Silent AI decisions &amp; data retention</strong></td>
+            <td>Nothing auto-sends or auto-accepts suggestions. Zero server database or accounts; provider disclosure included.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="footer-line">
+      <span>BriefReady · Team AI Troops</span>
+      <span>Slide 11 / 13</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 12: THREE ROUND 3 IMPROVEMENTS -->
+  <section class="slide slide-dark">
+    <div class="top-bar"></div>
+    <div>
+      <div class="eyebrow" style="color: #fb7185;">Formal Commitment · Judged in Round 3</div>
+      <h2 class="slide-title" style="color: #ffffff; margin-bottom: 10px;">Three major improvements for Round 3</h2>
+      <p style="font-size: 14.5px; color: #9ca3af;">Substantive product capabilities — zero cosmetic tweaks. We commit to shipping exactly these three.</p>
+    </div>
+
+    <div class="slide-content">
+      <div class="grid-3" style="gap: 20px;">
+        <div class="card-dark" style="padding: 24px;">
+          <div style="font-size: 12px; font-weight: 800; color: #fb7185; letter-spacing: 0.14em; margin-bottom: 8px;">IMPROVEMENT 01</div>
+          <h3 style="color: #ffffff; font-size: 19px; margin-bottom: 12px; line-height: 1.25;">Multi-Turn Version History, Redline Diff &amp; Sign-Off PDF Export</h3>
+          <p style="font-size: 13.5px; color: #d6d3d1; line-height: 1.55;">
+            Add client-side version snapshots across multiple reply rounds with side-by-side redline diffs showing exactly what changed and why. Export a clean, shareable <strong>sign-off PDF</strong> embedding verbatim quotes, full A/B/C evidence records, and timestamps.
+          </p>
+          <p style="font-size: 12px; color: #9ca3af; margin-top: 14px; border-top: 1px solid #2b313b; padding-top: 10px;">
+            <strong style="color: #fff;">User impact:</strong> Freelancers get a defensible audit trail to attach to invoices or kickoff emails.
+          </p>
+        </div>
+
+        <div class="card-dark" style="padding: 24px;">
+          <div style="font-size: 12px; font-weight: 800; color: #fb7185; letter-spacing: 0.14em; margin-bottom: 8px;">IMPROVEMENT 02</div>
+          <h3 style="color: #ffffff; font-size: 19px; margin-bottom: 12px; line-height: 1.25;">Numeric &amp; Cross-Sentence Contradiction Engine + Live LLM Eval</h3>
+          <p style="font-size: 13.5px; color: #d6d3d1; line-height: 1.55;">
+            Extend contradiction detection beyond binary feature flags to catch conflicting <strong>dates, budgets, page counts, and paraphrased reversals</strong> across multiple sentences. Expand the benchmark to <strong>60+ anonymized real requests</strong> and publish live GPT/Gemini vs. Evidence-Gate scores.
+          </p>
+          <p style="font-size: 12px; color: #9ca3af; margin-top: 14px; border-top: 1px solid #2b313b; padding-top: 10px;">
+            <strong style="color: #fff;">User impact:</strong> Catches hidden deadline/budget clashes before quoting — backed by live-LLM evidence.
+          </p>
+        </div>
+
+        <div class="card-dark" style="padding: 24px;">
+          <div style="font-size: 12px; font-weight: 800; color: #fb7185; letter-spacing: 0.14em; margin-bottom: 8px;">IMPROVEMENT 03</div>
+          <h3 style="color: #ffffff; font-size: 19px; margin-bottom: 12px; line-height: 1.25;">Domain Ambiguity Playbooks &amp; Real User Usability Study</h3>
+          <p style="font-size: 13.5px; color: #d6d3d1; line-height: 1.55;">
+            Build selectable scoping playbooks (Web Dev, Mobile App, UI/Brand Design, Content) with domain-specific vague-word detectors and mandatory risk checklists. Complete <strong>5–8 freelancer/client interviews</strong> and timed peer usability tests, reporting exact metrics and fixes shipped.
+          </p>
+          <p style="font-size: 12px; color: #9ca3af; margin-top: 14px; border-top: 1px solid #2b313b; padding-top: 10px;">
+            <strong style="color: #fff;">User impact:</strong> Questions match real-world discipline risks instead of generic boilerplate prompts.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-line">
+      <span>BriefReady · Round 3 Deliverables Locked</span>
+      <span>Slide 12 / 13</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 13: TEAM & CONTRIBUTIONS -->
+  <section class="slide">
+    <div class="top-bar"></div>
+    <div>
+      <div class="eyebrow">Team AI Troops</div>
+      <h2 class="slide-title">Our team and Round 2 deliverables</h2>
+    </div>
+    <div class="slide-content">
+      <div class="grid-2" style="gap: 24px;">
+        <div class="card" style="padding: 26px 28px;">
+          <h3 style="font-size: 22px; margin-bottom: 4px;">Gayathri Vaishnav</h3>
+          <p style="font-size: 12.5px; color: #6b7280; margin-bottom: 14px; font-weight: 600;">CB.SC.U4AIE24337 · Team Lead, Backend &amp; Evidence Checks · gayathripv031@gmail.com</p>
+          <ul class="clean-list">
+            <li>FastAPI backend, open CORS &amp; Pydantic v2 schemas (<span class="mono">main.py</span>, <span class="mono">schemas.py</span>)</li>
+            <li>Deterministic Evidence Gate (<span class="mono">verifier.py</span>): quote check, negations, tentative &amp; vague rules</li>
+            <li>Client reply parser &amp; contradiction review engine (<span class="mono">reply_parser.py</span>)</li>
+            <li>Unit test suite (8/8 passing) &amp; Docker/Render deployment config</li>
+            <li>Shared: React dual-pane editorial UI &amp; bidirectional highlight sync</li>
+          </ul>
+        </div>
+        <div class="card" style="padding: 26px 28px;">
+          <h3 style="font-size: 22px; margin-bottom: 4px;">Prakhar Goyal</h3>
+          <p style="font-size: 12.5px; color: #6b7280; margin-bottom: 14px; font-weight: 600;">CB.SC.U4AIE24366 · AI Extraction &amp; Benchmark Lead</p>
+          <ul class="clean-list">
+            <li>OpenAI &amp; Gemini structured JSON prompts with XML prompt-injection guard</li>
+            <li>Deterministic fallback extractor &amp; “Which did you mean?” A/B/C generator</li>
+            <li>20-request hand-labeled benchmark dataset (12 tuning / 8 held-out)</li>
+            <li>Evaluation harness (<span class="mono">run_eval.py</span>) &amp; Plain-LLM baseline comparison</li>
+            <li>Shared: Frontend UX polish, copy export flows &amp; documentation</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="banner-pink" style="display: flex; justify-content: space-between; align-items: center;">
+        <span><strong>Amrita Vishwa Vidyapeetham, Coimbatore</strong> · B.Tech CSE (AI)</span>
+        <span class="mono" style="font-weight: 700;">github.com/Gayathri-Vaishnav/BriefReady</span>
+      </div>
+    </div>
+    <div class="footer-line">
+      <span>Verification: 8/8 pytest passed · 53→0 False-Confirmed · 17/17 Negations · vite build clean</span>
+      <span>Slide 13 / 13</span>
+    </div>
+  </section>
+
+</body>
+</html>

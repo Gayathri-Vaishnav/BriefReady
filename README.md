@@ -129,7 +129,7 @@ python benchmark/run_eval.py --live-llm
 | `held_out` | 8 | 21 | 0 | 0 | 8/8 |
 | **Total** | **20** | **53** | **0** | **0** | **17/17** |
 
-> All **7/7** unit tests in `backend/tests/test_verifier.py` pass (`0.65s`), and `frontend` builds cleanly with `npm run build` (`vite build`, zero errors).
+> All **8/8** unit tests in `backend/tests/test_verifier.py` pass (`0.33s`), and `frontend` builds cleanly with `npm run build` (`vite build`, zero errors).
 
 ---
 
